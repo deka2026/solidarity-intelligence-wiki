@@ -256,4 +256,4 @@ WAIT_MS=30000 node docs/tools/site-check.js https://사이트/academy/   # 끼�
 
 ## 관련
 
-[[skill-html-app-merge-and-tiers]] · [[lesson-artifact-and-browser-pitfalls]] · [[lesson-source-attribution-honesty]] · [[skill-supabase-auth-pitfalls]] · 위키 판: [website-quality-baseline](../wiki/how-to/website-quality-baseline.md)
+[[skill-html-app-merge-and-tiers]] · [[lesson-artifact-and-browser-pitfalls]] · [[lesson-source-attribution-honesty]] · [[lesson-visual-impact-is-density-not-effects]] · [[handover-sakyowon-first-screen-mockup]] · [[skill-supabase-auth-pitfalls]] · 위키 판: [website-quality-baseline](../wiki/how-to/website-quality-baseline.md)
