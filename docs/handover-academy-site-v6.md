@@ -34,7 +34,7 @@
    - `renderPending()`, `approveUser()`, `rejectUser()`, `renderApproved()`: Supabase profiles 테이블 기반으로 전환 완료
 
 4. **관리자 계정 생성 완료**
-   - `sakyowon@sakyowon.co.kr` / role: admin / Supabase Auth + profiles 등록
+   - `(계정 주소 삭제됨)` / role: admin / Supabase Auth + profiles 등록
    - Supabase 대시보드 > Add user > Auto Confirm으로 생성
 
 5. **품질 리뷰 주간 리포트 Word 내보내기**
@@ -89,7 +89,7 @@
 | Supabase 프로젝트 | `solidarity intelligence` |
 | Supabase URL | `https://gklecgujcoznxyvywnyu.supabase.co` |
 | Supabase Anon Key | `sb_publishable_gedQpfHqmnd1hlGNnrglLw_n5b3f3YN` |
-| 관리자 계정 | `sakyowon@sakyowon.co.kr` (role: admin) |
+| 관리자 계정 | `(계정 주소 삭제됨)` (role: admin) |
 | 관리자PW 폴백 | `2026` |
 | Preview 경로 | `C:\Users\Admin\academy-site-link` (junction → 한글 경로 우회) |
 

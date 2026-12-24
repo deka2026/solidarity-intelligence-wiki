@@ -42,7 +42,7 @@
 | Auth 세션 복원 | ✅ 정상 |
 | 교육 신청 (applications) | ✅ 정상 |
 | 교육생 승인/거절 | ✅ 정상 |
-| 관리자 계정 | ✅ sakyowon@sakyowon.co.kr (admin) |
+| 관리자 계정 | ✅ (계정 주소 삭제됨) (admin) |
 | 트리거 (on_auth_user_created) | ❌ 제거됨 (불필요) |
 
 ---
@@ -59,7 +59,7 @@
 | Supabase 프로젝트 | `solidarity intelligence` |
 | Supabase URL | `https://gklecgujcoznxyvywnyu.supabase.co` |
 | Supabase Anon Key | `sb_publishable_gedQpfHqmnd1hlGNnrglLw_n5b3f3YN` |
-| 관리자 계정 | `sakyowon@sakyowon.co.kr` (role: admin) |
+| 관리자 계정 | `(계정 주소 삭제됨)` (role: admin) |
 | 관리자PW 폴백 | `2026` |
 | Preview junction | `C:\Users\Admin\academy-site-link` |
 
