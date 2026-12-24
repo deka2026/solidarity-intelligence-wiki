@@ -2,6 +2,7 @@
 
 > 작성일: 2026-07-24 | 작성: 데카(김일영) + Claude Code
 > 적용 사례: [[handover-sunvillage-network-merge]]
+> **2026-12-24 덧붙임**: 이 방법은 시안·데모를 빨리 내는 데 맞다. 운영 단계에서는 한 파일이 계속 커지는 문제가 드러났다(햇소자 1.61MB). 새 화면·새 자료는 새 파일로 얹고, 휴대폰 기준·사실 관리·실측은 [[skill-website-build-upgrade]]를 따른다.
 
 ## 언제 쓰나
 
@@ -89,4 +90,4 @@ function aiErrMsg(e){
 
 ## 관련
 
-[[handover-sunvillage-network-merge]] · [[lesson-artifact-and-browser-pitfalls]] · [[skill-supabase-auth-pitfalls]]
+[[handover-sunvillage-network-merge]] · [[lesson-artifact-and-browser-pitfalls]] · [[skill-supabase-auth-pitfalls]] · [[skill-website-build-upgrade]]

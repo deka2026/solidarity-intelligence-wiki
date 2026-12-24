@@ -57,6 +57,7 @@
 ## 관련 문서
 
 - [[energy-citizen-assembly]] — 에너지 시민 활동 사례
+- [[website-quality-baseline]] — 운영 단계로 넘어갈 때 지킬 기준(글씨·단추·사실 관리·실측)
 - [위키에 문서를 기여하는 방법](wiki-contribution-guide.md)
 
 ## 셀프 체크
