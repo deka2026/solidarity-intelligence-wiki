@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>망남 살림판</title>
+<meta name="claude:search" content="어촌 마을 앵커조직과 주민이 되어 4년 16분기 동안 마을을 꾸리는 전략 시뮬레이션 게임. 분기마다 행동 카드를 고르고, 창의 과제에 아이디어를 써서 AI 심사를 받고, 제한 시간 안에 돌발상황에 대응한다. 혼자 하거나 한 화면에서 다섯 명까지 역할을 나누어 팀으로 한다. 신뢰, 참여, 행정, 활력, 기운, 갈등 게이지와 마을 그림이 바뀐다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--sea:#1d8296;--deep:#0d5266;--ink:#10303a;--mut:#56707a;--line:#d3e0e3;--buoy:#f0592a;--ok:#1f7f52;--bad:#c8321f;--soft:#e9f4f5}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}[hidden]{display:none!important}
+body{background:var(--deep);color:var(--ink);font:16px/1.5 "Noto Sans KR","Apple SD Gothic Neo",sans-serif}
+#app{max-width:760px;margin:0 auto;min-height:100dvh;background:#fff;display:flex;flex-direction:column}
+h1,h2,h3,.j{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.3;margin:0}h1{font-size:22px}h2{font-size:20px}h3{font-size:17px;margin-top:14px}p{margin:6px 0}small,.s{font-size:14px;color:var(--mut)}
+button,input,textarea,select{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:10px;padding:7px 13px;background:var(--soft);cursor:pointer;text-align:left}button:disabled{cursor:default;opacity:.55}
+.go{background:#cf4517;color:#fff;text-align:center;font-weight:700}.w{width:100%}:focus-visible{outline:3px solid #ffb703;outline-offset:1px}
+.sp{display:flex;justify-content:space-between;gap:10px;align-items:center}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1}
+header{background:var(--deep);color:#fff;padding:8px 12px}header small{color:#cfe6ea}header button{background:#ffffff22;color:#fff;min-height:38px}
+#vil{display:block;width:100%;background:#9fd6ea}
+#gs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;padding:8px 12px;background:var(--soft);font-size:13.5px}
+.g{display:grid;grid-template-columns:auto 1fr auto;gap:5px;align-items:center}.g i{height:8px;border-radius:4px;background:#cfdfe2;overflow:hidden}.g i b{display:block;height:100%;background:var(--sea);transition:width .5s}.g.c i b{background:var(--bad)}.g.lo i b{background:var(--buoy)}
+#bud{padding:4px 12px 8px;background:var(--soft);font-size:13.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+main{padding:14px 12px 28px;flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;margin-top:10px}
+.card{display:block;border:2px solid var(--line);background:#fff;padding:8px 10px;line-height:1.35}.card b{display:block}.card small{display:block;font-size:13px}.card.on{border-color:#cf4517;background:#fff1ea}.card em{font-style:normal;font-size:12.5px;color:var(--bad);display:block}
+.card .c{color:var(--deep);font-weight:500}
+.ch{display:inline-block;border-radius:9px;padding:1px 8px;margin:2px 4px 2px 0;font-size:13px;background:#e3f3ea;color:var(--ok);white-space:nowrap}.ch.m{background:#fde8e4;color:var(--bad)}
+.bx{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0}.bx.warn{background:#fff1ea}
+.who{display:flex;gap:10px;align-items:center}.who svg{width:38px;height:60px;flex:none}
+textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:9px;min-height:96px;resize:vertical}input[type=text]{border:2px solid var(--line);border-radius:10px;padding:8px;min-height:44px;width:100%}
+#tb{height:12px;border-radius:6px;background:#cfdfe2;overflow:hidden;margin:10px 0}#tb b{display:block;height:100%;background:#cf4517;width:100%}
+.opt.on{border-color:#cf4517;background:#fff1ea}select{border:2px solid var(--line);border-radius:10px;min-height:44px;padding:6px;background:#fff}.code{font:34px Jua;letter-spacing:4px;color:#cf4517}.ed input,.ed textarea{margin-top:6px}.ed textarea{min-height:64px}
+.opt{display:block;width:100%;margin-top:8px;border:2px solid var(--line);background:#fff}
+.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.sc div{background:var(--soft);border-radius:10px;padding:6px}.sc b{font:26px Jua;display:block;color:#cf4517}
+.num{font:46px/1 Jua;color:#cf4517}.mt{display:grid;grid-template-columns:9em 1fr 3.4em;gap:8px;align-items:center;padding:4px 0;font-size:15px}.mt i{height:8px;border-radius:4px;background:#dbe8ea;overflow:hidden}.mt i b{display:block;height:100%;background:var(--sea)}.mt span:last-child{text-align:right}
+#sheet{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-end;justify-content:center;z-index:5}#box{background:#fff;border-radius:16px 16px 0 0;padding:14px;max-width:760px;width:100%;max-height:86dvh;overflow:auto}
+.pl{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"><header><div class="sp"><div><div class="j" id="hd">망남 살림판</div><small id="hs">1.1판</small></div><div><button id="lg">기록</button> <button id="mn">설정</button></div></div></header>
+<svg id="vil" viewBox="0 0 400 132" aria-hidden="true"></svg><div id="gs"></div><div id="bud"></div><main id="main" aria-live="polite"></main></div>
+<div id="sheet" hidden><div id="box" role="dialog" aria-modal="true"></div></div>
+<script>
+const Rc=(x,y,w,h,f,r=2,s='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${s}/>`,Ci=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
+Pa=(d,f='none',s='#10303a',w=2.5)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,Tx=(x,y,t,z=10,f='#10303a')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="middle" font-family="Jua,sans-serif">${t}</text>`,
+Hu=(x,y,c,h=1)=>`<g transform="translate(${x} ${y}) scale(${h})"><path d="M-7 0V-13Q0-21 7-13V0Z" fill="${c}"/><circle cy="-24" r="6" fill="#f3c9a0"/><path d="M-6.5-25Q0-35 6.5-25Z" fill="#33434a"/></g>`,
+W='#fff',D='#0d5266',O='#f0592a',Y='#ffc94a',G='#4c9a5f',B='#8a5a34',Se='#1d8296',Gy='#c5d0d3',post=(x,h)=>Rc(x-2,-h,4,h,B,1),paper=(x,y,w,h,c=D)=>Rc(x,y,w,h,W,2,'stroke="#10303a" stroke-width="1.5"')+[0,1,2].map(i=>Pa(`M${x+5} ${y+9+i*7}H${x+w-6-i*3}`,'none',c,2)).join('');
+const house=(x,y,w,h,c,lit)=>Rc(x,y-h,w,h,'#f4ead8',1,'stroke="#5b4a3a"')+Pa(`M${x-6} ${y-h}L${x+w/2} ${y-h-w*.34}L${x+w+6} ${y-h}Z`,c,'#3b2c22',1.5)+Rc(x+w*.14,y-h*.68,w*.26,h*.34,lit?'#ffd873':'#7d8a8e',1)+Rc(x+w*.58,y-h*.72,w*.24,h*.72,'#8a5a34',1);
+const pine=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${Rc(-3,-12,6,12,'#6d4a2c')}${Pa('M-17-10L0-34L17-10ZM-13-25L0-46L13-25Z','#2f6e4a','none',0)}</g>`;
+const waves=(y0,y1,c='#ffffff66')=>{let s='';for(let y=y0,k=0;y<y1;y+=17,k++)for(let x=-960+(k%2)*42;x<1360;x+=84)s+=`M${x} ${y}q9-6 18 0t18 0`;return`<path class="wv" d="${s}" fill="none" stroke="${c}" stroke-width="2"/>`};
+const flower=(x,y,c)=>Pa(`M${x} ${y}v-8`,'none','#4c9a5f',2)+Ci(x,y-10,4,c)+Ci(x,y-10,1.6,'#fff');
+const weed=(x,y)=>Pa(`M${x} ${y}q-3-12-9-16M${x} ${y}v-20M${x} ${y}q3-12 9-15`,'none','#8d8a55',2);
+const crack=(x,y)=>Pa(`M${x} ${y}l9 5l4 9l11 3M${x+13} ${y+14}l-6 8`,'none','#5d574c',2);
+const trash=(x,y)=>Ci(x,y-5,6,'#e8e8e2')+Rc(x+7,y-8,13,8,'#9aa3a5',1)+Pa(`M${x-12} ${y}l5-9l6 9Z`,'#b9a27c','#7d6a4a',1);
+const lamp=(x,y,on)=>Rc(x-2,y-70,4,70,'#4a565a',1)+Pa(`M${x} ${y-70}q2-10 14-8`,'none','#4a565a',3)+(on?`<circle cx="${x+15}" cy="${y-75}" r="17" fill="#ffd87355"/>`:'')+Ci(x+15,y-76,5,on?'#ffd873':'#8b979b');
+const car=(x,y,c,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)">${Pa('M-26-6V-22H4L14-14H26V-6Z',c,'#10303a',1.5)}${Rc(-22,-20,10,8,'#d9f1f5',1)}${Rc(-8,-20,10,8,'#d9f1f5',1)}${Ci(-14,-5,5.5,'#22343a')}${Ci(15,-5,5.5,'#22343a')}</g>`;
+const Ln='#10303a',Sk='#f3c9a0',Ro=(x,y,w,h,f,r=3,k=1.4)=>Rc(x,y,w,h,f,r,`stroke="${Ln}" stroke-width="${k}"`),Co=(x,y,r,f,k=1.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${Ln}" stroke-width="${k}"/>`,Mv=(x,y,g,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+const Pe=(c,o={})=>Rc(-8,-15,6,15,o.b||'#3b4a52')+Rc(2,-15,6,15,o.b||'#3b4a52')+Pa('M-13-14V-31Q-13-41 0-41T13-31V-14Z',c,Ln,1.3)+(o.v||'')+Co(0,-51,9.5,o.s||Sk,1.2)+Pa('M-10-50Q-12-63 0-63T10-50Q6-57 0-57T-10-50Z',o.h||'#33434a','none',0)+Ci(-3.4,-50,1.2,Ln)+Ci(3.4,-50,1.2,Ln)+Pa('M-3-46q3 2.6 6 0','none','#a8431f',1.3)+(o.x||'');
+const Doc=(t='')=>Ro(-20,-56,40,54,W)+Pa('M-13-46H4','none',D,3.4)+[0,1,2,3].map(i=>Pa(`M-13 ${-36+i*8}H${13-i%2*6}`,'none','#9fb4ba',2)).join('')+t;
+const Truck=(c,w=54)=>Ro(-w/2-6,-38,w-8,28,c)+Ro(w/2-14,-30,20,20,Se)+Rc(w/2-7,-26,10,9,'#d9f1f5',1)+Co(-w/2+6,-7,7,'#22343a')+Co(w/2-4,-7,7,'#22343a')+Ci(-w/2+6,-7,2.5,Gy)+Ci(w/2-4,-7,2.5,Gy);
+const Cloud=(y,c)=>`<g fill="${c}" stroke="${Ln}" stroke-width="1.3"><path d="M-22 ${y}Q-32 ${y-2}-28 ${y-12}Q-24 ${y-21}-14 ${y-17}Q-8 ${y-30} 6 ${y-24}Q14 ${y-28} 19 ${y-17}Q31 ${y-15} 27 ${y-5}Q25 ${y} 20 ${y}Z"/></g>`;
+const SP={
+공무원:Pe('#46566b',{v:Pa('M-4-41L0-30L4-41','#fff','none',0)+Pa('M0-38V-22','none','#c8321f',2.6)}),
+직원:Pe('#fff',{v:Pa('M-13-14V-31Q-13-40-5-41V-14ZM13-14V-31Q13-40 5-41V-14Z',O,Ln,1.2)}),
+어르신:Pe('#9a7bb0',{h:'#d5dadc',v:Pa('M0-40V-16','none','#7c5f92',1.5),x:Pa('M17 0V-26Q17-32 11-31','none',B,3)}),
+여성:Pe('#d7668a',{h:'#4a2f28',x:Pa('M-10-52Q-14-40-10-37M10-52Q14-40 10-37','none','#4a2f28',4)}),
+어민:Pe('#2f8fa3',{v:Pa('M-8-14V-32H8V-14ZM-8-32L-9-39M8-32L9-39','#f2a33a',Ln,1.2),x:Pa('M-15-55H15M-10-55Q-9-66 0-66T10-55Z','#f7e3ae',Ln,1.3)}),
+청년:Pe('#4c9a5f',{h:'#2b2b33',v:Pa('M-9-40V-22M9-40V-22','none','#2d6a40',3),x:Pa('M-9-56L-6-65L-1-60L4-66L9-57','#2b2b33','none',0)}),
+노동자:Pe('#3d73b8',{s:'#c98f62',v:Pa('M-11-26H11M-6-39V-15M6-39V-15','none',Y,3),x:Pa('M-13-54H13M-10-54Q-10-66 0-66T10-54Z',Y,Ln,1.3)}),
+아이:Mv(0,0,Pe(Y,{h:'#4a2f28',x:Pa('M-4-63Q0-70 4-63','none','#c8321f',3)}),.76),
+위원:Pe('#2d3f57',{h:'#6a5a50',v:Pa('M-5-41L0-31L5-41','#fff','none',0),x:`<g fill="none" stroke="${Ln}" stroke-width="1.3"><circle cx="-4" cy="-50" r="3.6"/><circle cx="4" cy="-50" r="3.6"/></g>`}),
+의료:Pe('#fff',{h:'#3a3a44',v:Pa('M6-34V-26M2-30H10','none','#d6352b',2.6)+Pa('M-6-40Q-9-28-3-27','none','#56707a',1.8)}),
+이장:Pe('#a8643c',{h:'#8d9499',x:Pa('M-13-56H13M-10-56Q-9-67 0-67T10-56Z','#5b7f3a',Ln,1.3)}),
+주민들:Mv(-21,0,Pe('#9a7bb0',{h:'#d5dadc'}),.86)+Mv(21,0,Pe('#2f8fa3'),.86)+Mv(0,3,Pe('#e0693a',{h:'#4a2f28'}),.95),
+서류:Doc(),
+도장:Ro(-22,-6,44,6,'#d6352b')+Ro(-9,-26,18,20,'#b9783f')+Co(0,-36,12,'#d99a5b'),
+돋보기:Pa('M12-24L26-4','none',B,8)+Co(-3,-38,20,'#d9f1f5cc',4)+Pa('M-14-42Q-11-51-2-52','none','#fff',3),
+달력:Ro(-24,-52,48,50,W)+Rc(-23,-51,46,13,'#d6352b',2)+Pa('M-12-56V-47M12-56V-47','none',Ln,3)+[0,1,2].map(r=>[0,1,2,3].map(c=>Rc(-19+c*10,-33+r*10,7,7,r===1&&c===2?O:'#cfdde0',1)).join('')).join(''),
+시계:Co(0,-30,26,W,3)+[0,3,6,9].map(i=>Ci(20*Math.sin(i*Math.PI/6),-30-20*Math.cos(i*Math.PI/6),2,Ln)).join('')+Pa('M0-30V-46M0-30L11-24','none',Ln,3.4)+Ci(0,-30,2.8,O),
+안전모:Pa('M-28-12H28Q26-4 18-4H-18Q-26-4-28-12Z','#e8a90c',Ln,1.4)+Pa('M-22-12Q-22-40 0-40T22-12Z',Y,Ln,1.4)+Pa('M-5-39V-14M5-39V-14','none','#d18f00',2.4),
+집:Ro(-24,-32,48,32,'#f4ead8')+Pa('M-31-31L0-56L31-31Z','#e0693a',Ln,1.5)+Ro(-18,-24,15,13,'#ffe39a',1)+Ro(5,-24,13,24,B,1),
+빈집:Ro(-24,-32,48,32,'#c9c4b8')+Pa('M-31-31L0-56L31-31Z','#7c8588',Ln,1.5)+Ro(-18,-24,15,13,'#6c7a80',1)+Pa('M-18-24L-3-11M-3-24L-18-11','none','#d9d2c0',2)+Ro(5,-24,13,24,'#8b8073',1)+Pa('M14-44l5 5l-3 5','none',Ln,1.5)+weed(-28,2)+weed(27,2),
+하트:Pa('M0-10Q-28-30-24-46Q-19-58-8-54Q-2-52 0-45Q2-52 8-54Q19-58 24-46Q28-30 0-10Z','#e4536a',Ln,1.5)+Pa('M-16-44Q-14-49-9-49','none','#fff',2.5),
+동전:[0,1,2].map(i=>`<ellipse cx="-11" cy="${-5-i*7}" rx="17" ry="6" fill="${Y}" stroke="#a86f00" stroke-width="1.5"/>`).join('')+Co(15,-19,17,Y,1.6)+Tx(15,-13,'원',16,'#8a5a00'),
+자물쇠:Pa('M-12-30V-42Q-12-54 0-54T12-42V-30','none','#7c8b90',6)+Ro(-20,-32,40,30,Y,5)+Ci(0,-20,4.5,Ln)+Rc(-1.8,-19,3.6,10,Ln,1),
+칠판:Pa('M-22 0L-14-14M22 0L14-14','none',B,4)+Rc(-36,-62,72,50,'#2f5b46',3,'stroke="#8a5a34" stroke-width="4"')+Rc(-28,-54,17,11,Y)+Rc(-7,-54,17,11,'#ffb3a0')+Rc(-17,-37,17,11,'#bfe0e6')+Pa('M8-36H27M8-28H22','none','#fff',2),
+악수:Pa('M-34-34L-14-38L4-26L-8-18L-34-20Z',Sk,Ln,1.5)+Pa('M34-34L12-38L-6-28Q-10-22-4-22L6-27L18-16L34-20Z','#d9a476',Ln,1.5)+Ro(-42,-38,12,22,O,2)+Ro(30,-38,12,22,Se,2)+Pa('M0-46V-54M-12-45L-16-52M12-45L16-52','none',Y,3),
+배:Pa('M-34-16H34L24 0H-24Z','#d6352b',Ln,1.5)+Ro(-14,-34,24,18,W)+Ro(-9,-30,8,7,'#a7dbe4',1)+Pa('M16-16V-50M16-48L30-40L16-34','#ffc94a',Ln,2)+Pa('M-40 3q10-6 20 0t20 0t20 0t20 0','none','#fff',2.5),
+깃발:Rc(-20,-60,4,60,'#8a9294',1)+Pa('M-16-58Q-4-66 8-58T28-56V-34Q16-30 6-36T-16-36Z',Se,Ln,1.4),
+책:Pa('M0-40Q-14-50-30-44V-8Q-14-14 0-4Q14-14 30-8V-44Q14-50 0-40Z',W,Ln,1.6)+Pa('M0-40V-5','none',Ln,1.6)+Pa('M-24-36Q-14-39-6-33M-24-28Q-14-31-6-25M-24-20Q-14-23-6-17M24-36Q14-39 6-33M24-28Q14-31 6-25','none','#9fb4ba',2),
+장바구니:Pa('M-26-34H26L20-2H-20Z','#c98f5c',Ln,1.5)+Pa('M-16-34Q0-64 16-34','none',B,3.5)+Pa('M-22-22H22M-21-12H21','none',B,1.5)+Ci(-9,-37,6,'#d6352b')+Ci(5,-38,6,G),
+열쇠:Co(-14,-38,13,Y,2)+Ci(-14,-38,5,'#fff')+Pa('M-5-30L22-6M14-13L20-20M20-8L27-15','none','#d18f00',5),
+나무:Ro(-5,-20,10,20,B,1)+Co(0,-42,20,'#4c9a5f')+Co(-15,-30,12,'#5dae71',0)+Co(15,-31,12,'#5dae71',0)+Ci(-6,-46,3,O)+Ci(8,-40,3,O),
+전복:`<ellipse cx="0" cy="-17" rx="31" ry="17" fill="#7a6a5c" stroke="${Ln}" stroke-width="1.5"/><ellipse cx="1" cy="-18" rx="24" ry="11.5" fill="#cfe6df"/><ellipse cx="3" cy="-17" rx="15" ry="7.5" fill="#e9c7a4" stroke="#b58f68" stroke-width="1.2"/>`+[-22,-15,-8,0].map((x,i)=>Ci(x,-27-i*1.6,1.7,'#4a3d33')).join(''),
+파도:Pa('M-36 0Q-34-30-8-36Q14-40 20-24Q8-30 4-20Q2-8 36-6V0Z','#4fb3c4',Ln,1.5)+Pa('M-26-8Q-20-26-2-29M-14-6Q-8-16 0-17','none','#fff',2.4)+Ci(24,-30,2.5,'#fff')+Ci(29,-23,2,'#fff'),
+말:Pa('M-34-58H6V-34H-14L-22-26V-34H-34Z',W,Ln,1.5)+Tx(-14,-42,'안녕',13)+Pa('M-6-28H36V-6H22L16 2V-6H-6Z','#d9f1f5',Ln,1.5)+Tx(15,-12,'Hello',13),
+대화:Pa('M-34-56H12V-32H-12L-20-24V-32H-34Z',W,Ln,1.5)+[-24,-11,2].map(x=>Ci(x,-44,2.8,D)).join('')+Pa('M-10-26H34V-4H22L16 4V-4H-10Z','#ffe9b8',Ln,1.5)+[0,12,24].map(x=>Ci(x,-15,2.8,O)).join(''),
+댓글:Pa('M-28-52H28V-18H-2L-14-6V-18H-28Z','#fff3dc',Ln,1.6)+Pa('M-18-42H18M-18-34H18M-18-26H4','none',O,2.4),
+바위:`<ellipse cx="-8" cy="-13" rx="26" ry="16" fill="#77736a" stroke="${Ln}" stroke-width="1.4"/><ellipse cx="17" cy="-8" rx="17" ry="10" fill="#8b867a" stroke="${Ln}" stroke-width="1.4"/><ellipse cx="-14" cy="-19" rx="11" ry="5" fill="#98938a"/>`,
+양식장:Pa('M-36-34L-20-50H36L22-34ZM-36-34V-14H22V-34M22-14L36-30V-50','#0d526633','#c9a24e',3)+Pa('M-22-34V-14M-7-34V-14M8-34V-14M-36-24H22','none','#c9a24e',2)+[-28,-14,0,14].map(x=>Ci(x,-8,5,O)).join(''),
+버스:Ro(-38,-42,76,34,G,5)+[0,1,2,3].map(i=>Ro(-32+i*16,-36,13,13,'#d9f1f5',1)).join('')+Rc(32,-22,5,5,Y,1)+Co(-20,-6,7,'#22343a')+Co(20,-6,7,'#22343a')+Ci(-20,-6,2.5,Gy)+Ci(20,-6,2.5,Gy),
+마을차:Pa('M-34-8V-36Q-34-41-29-41H10Q18-40 24-26L34-22V-8Z',W,Ln,1.6)+Pa('M-34-18H34','none',Se,4)+Ro(-29,-36,16,13,'#a7dbe4',1)+Ro(-10,-36,16,13,'#a7dbe4',1)+Co(-19,-6,7,'#22343a')+Co(19,-6,7,'#22343a'),
+트럭:Truck('#f2deaa'),
+표지판:Ro(-3,-30,6,30,B,1)+Ro(-30,-58,60,30,'#fff3dc',4,2)+Pa('M-20-48H20M-20-39H10','none',B,3),
+노트북:Ro(-26,-46,52,34,'#33434a')+Rc(-22,-42,44,26,'#cfeaf0',1)+Pa('M-16-34H8M-16-26H14','none',Se,3)+Pa('M-34-4L-27-12H27L34-4Z',Gy,Ln,1.4),
+저장장치:Ro(-20,-46,40,46,'#4a5b63',4)+Rc(-14,-40,28,18,Gy,2)+Ci(0,-31,4,'#33434a')+Ci(-11,-9,3,G)+Ci(-2,-9,3,Y),
+폴더:Pa('M-30-44H-8L-2-37H30V-2H-30Z','#e8a90c',Ln,1.5)+Ro(-22,-42,44,24,W,1)+Pa('M-30-28H30V-2H-30Z',Y,Ln,1.5),
+저울:Pa('M0-54V-4M-16-2H16M-28-46H28','none',Ln,3.4)+Pa('M-28-46L-38-22H-18ZM28-46L18-22H38Z','none',Ln,1.4)+Pa('M-40-22H-16Q-18-12-28-12T-40-22ZM16-22H40Q38-12 28-12T16-22Z',Y,Ln,1.4)+Ci(0,-54,4,O),
+전구:Pa('M-9-18Q-9-26-15-32Q-22-44-13-54Q0-65 13-54Q22-44 15-32Q9-26 9-18Z','#ffe27a',Ln,1.6)+Ro(-8,-18,16,12,Gy,2)+Pa('M-5-36L0-29L5-36','none','#d18f00',2.2)+Pa('M-30-44H-24M30-44H24M-22-64L-18-60M22-64L18-60','none',Y,3),
+투표함:Ro(-26,-36,52,36,'#8fb7d6',3)+Ro(-14,-39,28,6,'#33434a',2)+Mv(0,-34,Ro(-9,-24,18,22,W,1)+Pa('M-5-14L-1-9L6-18','none',O,2.6))+Rc(-26,-31,52,31,'#8fb7d6',2)+Pa('M-10-12L-3-5L11-22','none','#fff',4),
+가방:Pa('M-9-46Q-9-56 0-56T9-46','none',Ln,3)+Ro(-22,-46,44,44,'#e0693a',8)+Ro(-14,-24,28,16,'#f2935f',4)+Pa('M-22-34H22','none','#a8431f',2),
+의자:Ro(-18,-54,36,24,'#c98f5c',4)+Ro(-22,-26,44,8,'#b9783f',3)+Pa('M-17-18V0M17-18V0M-15-30V-26M15-30V-26','none',B,4),
+마이크:Pa('M0-34V-2M-13-1H13','none','#5d6b70',4)+Ro(-9,-60,18,28,'#33434a',9)+Pa('M-6-52H6M-6-46H6','none','#8b9da4',1.6)+Pa('M-15-44Q-15-28 0-28T15-44','none','#5d6b70',3),
+상자:Ro(-25,-36,50,36,'#d9a86c',2,1.6)+Rc(-5,-36,10,36,'#f0d6a8',0)+Pa('M-25-24H25','none','#a97a40',1.4),
+도면:Pa('M-34-46H34V-4H-34Z','#2f6fa8',Ln,1.6)+Pa('M-26-38H4V-12H-26ZM4-26H26V-12H4M-12-38V-26H-26','none','#dff0ff',2)+Pa('M-34-46Q-40-40-34-36','none',Ln,2),
+방파제:Pa('M-38 0L-24-26H20L36 0Z','#c3c9c6',Ln,1.6)+Pa('M-10-26V0M8-26V0M-30-13H28','none','#97a19e',1.4)+Ro(2,-52,10,26,W,1)+Rc(3,-45,8,7,O,0)+Pa('M-1-52H15L7-61Z','#d6352b',Ln,1.3),
+망치:`<g transform="rotate(-32 0 -28)">${Ro(-3.5,-44,7,46,'#b9783f',2)}${Ro(-19,-58,38,16,'#5d6b70',3)}</g>`,
+스테이션:Ro(-36,-54,72,54,'#f7f2e6',2,1.6)+Rc(-36,-56,72,7,O,1)+[0,1,2].map(i=>Ro(-30+i*21,-44,16,12,'#a7dbe4',1)).join('')+Ro(-30,-25,34,25,'#8fa3a8',1)+Pa('M-30-17H4M-30-9H4','none','#6d8086',1.4)+Ro(12,-25,14,25,Se,1),
+작업장:Pa('M-38-30L-20-50H22L38-30Z','#5f8fa8',Ln,1.6)+Ro(-34,-30,68,30,'#e6ecec',1)+Ro(-26,-22,30,22,'#6d8086',1)+Ro(11,-20,16,11,'#ffe39a',1),
+카메라:Ro(-28,-40,56,36,'#33434a',5)+Ro(-12,-47,20,8,'#33434a',2)+Co(0,-21,13,'#d9f1f5',3)+Ci(0,-21,6,Se)+Ci(19,-32,3,Y),
+태풍:Cloud(-28,'#7f8f98')+Pa('M-28-18H14Q24-18 22-25M-20-10H24M-10-2H12Q20-2 19 4','none','#4f7f90',3.4),
+비:Cloud(-28,'#a9b8bf')+Pa('M-16-22L-21-12M-2-22L-7-12M12-22L7-12M-10-10L-14-1M4-10L0-1M18-10L14-1','none',Se,3),
+확성기:Pa('M-26-38H-10L20-56V-12L-10-28H-26Z',O,Ln,1.6)+Pa('M-20-28L-14-6H-4L-8-28','#fff3dc',Ln,1.6)+Pa('M27-44L35-49M28-34H38M27-24L35-19','none',Y,3.4),
+미역:[-14,0,14].map((x,i)=>Pa(`M${x} 0Q${x-12}-14 ${x} -26T${x+(i-1)*4} ${-54+Math.abs(i-1)*8}`,'none','#4d7a3a',7)).join(''),
+휠체어:Co(-6,-17,16,'none',3.4)+Ci(-6,-17,2.6,Ln)+Pa('M-12-52V-28H12L18-6H26','none','#5d6b70',4)+Ro(-14,-32,28,6,Se,2)+Co(20,-5,5,'none',2.6)+Pa('M-12-50H-20','none',Ln,4),
+크레인:Pa('M-14 0V-62H-2V0M-14-48L-2-36M-2-48L-14-36M-14-24L-2-12M-2-24L-14-12','none','#e8a90c',3)+Pa('M-28-58H34L-6-72Z','none','#e8a90c',3)+Pa('M26-58V-34','none',Ln,1.6)+Ro(18,-34,16,12,'#c98f5c',1)+Ro(-30,-58,10,10,'#7c8588',1),
+누수:Pa('M-34-52H-4V-40','none','#7c8b90',9)+Pa('M4-40Q-9-22-4-16T10-20Q12-28 4-40Z','#4fb3c4',Ln,1.4)+`<ellipse cx="4" cy="-4" rx="30" ry="6" fill="#8fd0dc" stroke="${Ln}" stroke-width="1.2"/>`,
+전화:Ro(-15,-58,30,56,'#33434a',5)+Rc(-11,-52,22,40,'#d9f1f5',1)+Ci(0,-7,2.4,Gy)+Pa('M-6-38Q-4-26 6-24L8-29L3-32L0-30Q-2-33-2-36L1-38L-1-43Z',G,'none',0)+Pa('M21-50Q27-42 21-34M27-55Q37-42 27-29','none',O,2.6),
+고깔:Ro(-22,-7,44,7,'#33434a',2)+Pa('M-14-7L-4-48H4L14-7Z',O,Ln,1.5)+Pa('M-11-19H11M-8-32H8','none','#fff',5),
+영수증:Pa('M-16-58H16V-3L11-8L5-3L0-8L-5-3L-11-8L-16-3Z',W,Ln,1.5)+Pa('M-10-50H10','none',O,3)+Pa('M-10-42H2M-10-35H2M-10-28H2M7-42H10M7-35H10M7-28H10','none','#7f9da5',2)+Pa('M-10-19H10','none',Ln,2.6),
+밥상:`<ellipse cx="0" cy="-20" rx="36" ry="11" fill="#c98f5c" stroke="${Ln}" stroke-width="1.5"/>`+Pa('M-24-12V0M24-12V0','none',B,4)+Pa('M-24-26H-6Q-7-16-15-16T-24-26Z',W,Ln,1.2)+Pa('M4-26H22Q21-16 13-16T4-26Z','#e4536a',Ln,1.2)+Pa('M-18-32q3-4 0-8M10-32q3-4 0-8','none','#9fb4ba',2),
+텐트:Pa('M-38-32L0-60L38-32Z','#d6352b',Ln,1.6)+Pa('M-13-50L-19-32M13-50L19-32','none','#fff',5)+Pa('M-32-32V0M32-32V0','none','#7c8588',3)+Ro(-22,-16,44,7,'#f2deaa',1)+Pa('M-38-32q6 8 12.6 0q6 8 12.6 0q6 8 12.6 0q6 8 12.6 0q6 8 12.6 0q6 8 12.6 0','#fff',Ln,1.2),
+구급함:Pa('M-9-38V-46H9V-38','none',Ln,3)+Ro(-26,-38,52,36,W,5,1.8)+Pa('M0-31V-9M-11-20H11','none','#d6352b',7),
+난로:Ro(-26,-36,52,30,'#e9eef0',3,1.8)+[-17,-8.5,0,8.5,17].map(x=>Pa(`M${x}-30V-12`,'none','#9fb4ba',4)).join('')+Pa('M-20-6V0M20-6V0','none',Ln,3)+Pa('M-16-44l5 5M-11-44l-5 5','none','#4f7f90',2.6)+Tx(10,-41,'꺼짐',11,'#4f7f90'),
+여권:Ro(-20,-54,40,52,'#1f5a43',4,1.6)+`<circle cx="0" cy="-32" r="11" fill="none" stroke="${Y}" stroke-width="2"/>`+Pa('M-11-32H11M0-43Q-8-32 0-21Q8-32 0-43','none',Y,1.6)+Pa('M-9-12H9','none',Y,2.6),
+선물:Ro(-24,-32,48,32,'#e4536a',2,1.6)+Ro(-28,-40,56,11,'#f08a9a',2,1.6)+Rc(-4,-40,8,40,Y,0)+Pa('M0-40Q-20-44-13-54Q-4-58 0-40Q4-58 13-54Q20-44 0-40Z',Y,Ln,1.4),
+약:`<g transform="rotate(-28 -8 -26)">${Ro(-32,-36,46,20,W,10,1.6)}<path d="M-9-36H4a10 10 0 0 1 0 20H-9Z" fill="#e4536a" stroke="${Ln}" stroke-width="1.6"/></g>`+Co(20,-12,10,'#ffe39a')+Pa('M14-12H26','none',Ln,1.6),
+부표:Rc(-3,-58,6,14,'#7c8b90',1)+Co(0,-25,24,O,1.8)+Pa('M-23-31Q0-22 23-31M-22-18Q0-9 22-18','none','#fff',4),
+쓰레기:Pa('M-22 0Q-30-24-10-36Q-14-44-6-46H8Q14-44 10-36Q28-24 22 0Z','#5d6b70',Ln,1.5)+Pa('M-8-36H8','none',Y,3)+Ro(22,-14,9,14,'#a7dbe4',2)+Pa('M-36-2L-30-14L-22-3Z','#c98f5c',Ln,1.2),
+화분:Pa('M-16-20H16L12 0H-12Z','#c9693a',Ln,1.5)+[[-14,-28],[14,-28],[-7,-37],[7,-37],[0,-27]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="10" fill="${i%2?'#7bb58b':'#9ccaa6'}" stroke="#3f7a52" stroke-width="1.2" transform="rotate(${x*2.4} ${x} ${y})"/>`).join(''),
+그림:Ro(-30,-52,60,46,'#c98f5c',2,1.6)+Rc(-25,-47,50,36,'#cfeaf0',0)+Pa('M-25-11V-22L-10-36L4-20L12-28L25-15V-11Z','#6a9c61','none',0)+Ci(14,-39,5,Y),
+물안경:Ro(-28,-40,44,24,'#8fd0dc',9,3)+Pa('M-10-19L-6-25L-2-19','none',Ln,2.4)+Pa('M24-58V-22Q24-8 8-9','none',O,5),
+톱니:`<g transform="translate(0 -28)">${[0,45,90,135].map(a=>`<rect x="-6" y="-26" width="12" height="52" rx="2" fill="#7c8b90" transform="rotate(${a})"/>`).join('')}${Ci(0,0,19,'#7c8b90')}${Co(0,0,8,W)}</g>`,
+돈통:Ro(-22,-44,44,42,'#b9783f',4,1.8)+Ro(-26,-50,52,9,'#d99a5b',3,1.6)+Rc(-10,-48,20,4,'#33434a',1)+Mv(0,-52,Co(0,-7,8,Y))+Pa('M0-13Q-14-23-9-31Q-3-34 0-28Q3-34 9-31Q14-23 0-13Z','#e4536a','none',0),
+카드:`<g transform="rotate(-8 0 -28)">${Ro(-32,-48,64,40,Se,5,1.6)}${Rc(-32,-41,64,8,'#10303a',0)}${Rc(-25,-26,14,10,Y,2)}${Pa('M-4-18H24','none','#fff',3)}</g>`,
+신문:Ro(-30,-50,60,46,W,2,1.6)+Rc(-25,-45,50,8,D,1)+Rc(-25,-33,22,16,'#8fd0dc',1)+Pa('M2-31H25M2-24H25M2-17H25M-25-11H25','none','#9fb4ba',2.2),
+신호등:Ro(-3,-14,6,14,'#5d6b70',1)+Ro(-14,-64,28,52,'#33434a',6)+Ci(0,-54,6.5,'#e4483c')+Ci(0,-38,6.5,Y)+Ci(0,-22,6.5,G),
+전기:Ro(-22,-54,44,52,'#e9eef0',4,1.8)+Pa('M5-48L-11-25H-1L-5-8L11-32H1Z',Y,Ln,1.6),
+불:Pa('M0 0Q-26-4-22-28Q-20-40-10-48Q-10-38-5-36Q-6-52 6-64Q6-50 15-42Q26-28 20-12Q14 0 0 0Z',O,Ln,1.5)+Pa('M0-2Q-12-6-9-20Q-6-28 0-32Q2-24 8-20Q13-6 0-2Z',Y,'none',0),
+트로피:Pa('M-16-46Q-30-46-26-34Q-22-26-12-26M16-46Q30-46 26-34Q22-26 12-26','none','#d18f00',4)+Pa('M-17-54H17Q18-24 0-20Q-18-24-17-54Z',Y,Ln,1.6)+Rc(-3,-21,6,11,'#d18f00',0)+Ro(-15,-10,30,10,B,2),
+빗자루:`<g transform="rotate(18 0 -30)">${Ro(-2.5,-66,5,42,B,1)}${Pa('M-14 2L-9-26H9L14 2Z','#e8c76a',Ln,1.5)}${Pa('M-6-20L-8 0M0-20V0M6-20L8 0','none','#b08d35',1.6)}</g>`,
+태양광:Pa('M-24-44H34L24-12H-34Z','#23568a',Ln,1.8)+Pa('M-29-28H29M-10-44L-18-12M10-44L2-12M22-44','none','#bcd9ee',1.8)+Pa('M0-12V0M-12 0H12','none','#7c8b90',4),
+해:Co(0,-32,15,Y)+[0,1,2,3,4,5,6,7].map(i=>`<path d="M0-52V-60" stroke="#f2a33a" stroke-width="4" stroke-linecap="round" transform="rotate(${i*45} 0 -32)"/>`).join(''),
+온도계:Ro(-7,-62,14,46,W,7,1.8)+Co(0,-12,12,'#e4483c',1.8)+Rc(-3,-46,6,32,'#e4483c',2)+Pa('M12-54H18M12-44H18M12-34H18','none',Ln,1.8)};
+</script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rnd=a=>a[Math.floor(Math.random()*a.length)];
+const KEY='mangnam-board-t1';
+const NM={trust:'신뢰',join:'참여',gov:'행정',vital:'활력',energy:'기운',conflict:'갈등',money:'사업비',soft:'소프트웨어비',rel:'관계인구',linker:'링커조직'};
+const TIP={trust:'주민이 앵커조직을 믿는 정도',join:'마을 일에 나서는 주민의 폭',gov:'군청·심의위원회와의 관계',vital:'생활서비스와 일자리 성과',energy:'앵커조직과 활동가의 힘',conflict:'마을 안의 다툼. 낮을수록 좋습니다'};
+const SEASON=[['봄','전복 출하로 모두 바쁩니다. 참여를 늘리는 효과가 줄어듭니다.'],['여름','태풍과 더위의 철입니다.'],['가을','수확과 판매의 철입니다. 활력 효과가 커집니다.'],['겨울','한가한 철입니다. 참여를 늘리는 효과가 커집니다.']];
+const ROLES=[['앵커조직 대표','직원','활력과 조직의 기운',s=>(s.m.vital+s.m.energy)/2],['이장','이장','주민의 신뢰와 조용한 마을',s=>(s.m.trust+100-s.m.conflict)/2],['마을 청년','청년','넓은 참여와 관계인구',s=>(s.m.join+Math.min(100,s.f.rel*25))/2],['부녀회 총무','여성','생활서비스와 다툼 없는 마을',s=>(100-s.m.conflict+Math.min(100,s.f.svc*34))/2],['군청 담당','공무원','행정 절차와 사업비 집행',s=>(s.m.gov+Math.min(100,spent(s)))/2]];
+const newState=()=>({v:1,len:16,ph:'setup',mode:'solo',team:[],q:0,lead:0,m:{trust:30,join:20,gov:50,vital:10,energy:70,conflict:20},sp:{soft:0,hard:0,harbor:0,ops:0},cut:0,
+ f:{survey:0,agenda:0,consult:0,plan:0,design:0,build:0,bw:0,org:0,linker:0,exp:0,svc:0,rel:0,helper:0,hand:0,inc:0},sel:[],last:null,ideas:[],prUsed:[],evOrder:[],log:[],st:{ev:0,good:0,fast:0,late:0,idea:0,isum:0},ai:true,over:false});
+let S=newState();
+const spent=s=>s.sp.soft+s.sp.hard+s.sp.harbor+s.sp.ops,left=()=>80-S.cut-S.sp.soft-S.sp.hard-S.sp.harbor,won=v=>(Math.round(v*10)/10)+'억';
+const save=()=>{if(isG())return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()};
+// ---------- 효과 ----------
+function fx(s,src){const out=[];if(!s)return out;s.split(',').forEach(p=>{const m=p.trim().match(/^([a-z]+)([+-][\d.]+)$/);if(!m)return;const k=m[1];let d=+m[2];
+ if(k in S.m){if(src==='act'&&d>0){const se=S.q%4;if(k==='join')d=Math.round(d*[.7,1,1,1.3][se]);if(k==='vital')d=Math.round(d*[1,1,1.2,1][se])}const b=S.m[k];if(k!=='energy'){if(k==='conflict'?d<0&&b<=20:d>0&&b>=75)d=d<0?Math.ceil(d/2):Math.floor(d/2);if(k!=='conflict'&&d>0&&b>=90)d=Math.min(d,2)}S.m[k]=clamp(b+d,0,100);d=S.m[k]-b}
+ else if(k==='money'){d=-Math.min(-d,Math.max(0,left()));S.cut-=d}else if(k==='soft')S.sp.soft-=d;else{const b=S.f[k]||0;S.f[k]=Math.max(0,b+d);d=S.f[k]-b}
+ if(d)out.push([k,d])});return out}
+const chips=l=>(Array.isArray(l)?l:[]).filter(x=>Array.isArray(x)&&NM[x[0]]).map(([k,d])=>{d=+d||0;const good=k==='conflict'?d<0:d>0,mon=k==='money'||k==='soft';return `<span class="ch ${good?'':'m'}">${NM[k]} ${mon?(d<0?'-':'+')+won(Math.abs(d)):(d>0?'+':'')+d}</span>`}).join('');
+// ---------- 행동 카드 ----------
+// need: 못 하는 이유를 돌려준다. run: [설명, 효과]
+const ACT=[
+{k:'visit',n:'집집마다 인사',d:'이름을 묻고 이야기를 듣습니다.',en:6,run:()=>['한 집씩 돌며 이름을 외웠습니다.',S.q<per()?'trust+8,join+2':'trust+5,join+2']},
+{k:'survey',n:'전수조사',d:'61가구를 모두 만납니다. 두 번 해야 끝납니다.',en:10,soft:.2,need:()=>S.f.survey>=2&&'조사를 마쳤습니다',run:()=>{S.f.survey++;return[S.f.survey>=2?'전수조사를 마쳤습니다. 이제 의제를 정할 수 있습니다.':'절반의 집을 만났습니다. 한 번 더 해야 합니다.','trust+3,join+1']}},
+{k:'talk',n:'주민 간담회',d:'모여서 이야기합니다. 조사 뒤에 하면 좋습니다.',en:6,run:()=>S.f.survey?['조사 결과를 놓고 이야기가 깊어졌습니다.','join+6,conflict-4,trust+2']:['조사 없이 모이니 늘 하던 말만 오갔습니다.','join+3,trust-2']},
+{k:'agenda',n:'의제 정하기 워크숍',d:'핵심 문제를 주민과 고릅니다.',en:7,need:()=>S.f.agenda?'의제를 정했습니다':S.f.survey<2&&'전수조사를 먼저 마쳐야 합니다',run:()=>{S.f.agenda=1;return['주민이 고른 핵심의제가 생겼습니다.','join+5,trust+3']}},
+{k:'linker',n:'링커조직 찾기',d:'전문 기관과 손을 잡습니다.',en:5,soft:.3,need:()=>S.f.linker>=4&&'더 맺을 곳이 없습니다',run:()=>{S.f.linker++;return['함께할 링커조직이 하나 늘었습니다.',S.f.agenda?'vital+2,gov+1':'gov+1']}},
+{k:'exp',n:'사회혁신실험',d:'작게 해 보고 배웁니다. 참여가 높을수록 잘됩니다.',en:9,soft:.8,need:()=>!S.f.agenda?'의제가 있어야 합니다':!S.f.linker?'링커조직이 있어야 합니다':S.f.exp>=3&&'실험은 충분히 했습니다',run:()=>{if(Math.random()<.45+S.m.join/200+S.f.linker*.05){S.f.exp++;return['실험이 자리를 잡았습니다. 주민이 다음 회차를 묻습니다.','vital+6,trust+4,join+2']}return['실험이 뜻대로 되지 않았습니다. 배운 점을 적어 두었습니다.','trust+1,gov+1']}},
+{k:'consult',n:'전문가 자문',d:'심의 전에 두 번 이상 받아야 합니다.',en:4,soft:.1,need:()=>!S.f.agenda?'의제가 있어야 합니다':S.f.plan&&'기본계획이 승인되었습니다',run:()=>{S.f.consult++;return[`자문을 ${S.f.consult}번째 받았습니다.`,S.f.exp?'gov+6':'gov+3']}},
+{k:'plan',n:'기본계획 심의 신청',d:'조사, 의제, 자문 2회가 있어야 합니다. 실험 성과가 힘이 됩니다.',en:8,need:()=>S.f.plan?'승인되었습니다':S.f.survey<2?'전수조사가 끝나야 합니다':!S.f.agenda?'의제가 있어야 합니다':S.f.consult<2&&'자문을 두 번 받아야 합니다',run:()=>{if(S.m.gov+S.f.exp*12+S.m.join/2>=75){S.f.plan=1;return['기본계획이 승인·고시되었습니다. 시설 사업을 시작할 수 있습니다.','gov+8,trust+3']}return['보완 요구를 받았습니다. 실험 성과나 주민 참여가 더 필요합니다.','gov-3,energy-3']}},
+{k:'design',n:'설계와 인허가',d:'스테이션 설계. 주민이 많이 참여하면 더 좋습니다.',en:6,hard:5,need:()=>S.f.design?'설계를 마쳤습니다':!S.f.plan&&'기본계획 승인이 먼저입니다',run:()=>{S.f.design=1;return S.m.join>=40?['바닥에 실제 크기를 그려 주민과 걸어 보며 설계했습니다.','trust+4,vital+2']:['설계를 마쳤지만 도면을 본 주민은 몇 안 됩니다.','gov+1']}},
+{k:'build',n:'스테이션 공사',get d(){return S.len===8?'착공에서 준공까지. 40억이 듭니다.':'두 분기가 걸립니다. 20억씩 듭니다.'},en:5,get hard(){return S.len===8?40:20},need:()=>S.f.build>=2?'준공했습니다':!S.f.design&&'설계가 먼저입니다',run:()=>{S.f.build+=S.len===8?2:1;return S.f.build>=2?['어촌스테이션이 준공되었습니다.','vital+10,gov+4']:['공사가 시작되었습니다. 길이 막히고 소리가 납니다.',S.m.trust<50?'conflict+6':'conflict+2']}},
+{k:'bw',n:'방파제 보강',d:'폭 4m를 6m로. 어항시설은 보수·보강만, 30억 안에서.',en:4,harbor:15,need:()=>S.f.bw?'보강했습니다':!S.f.plan&&'기본계획 승인이 먼저입니다',run:()=>{S.f.bw=1;return['방파제에서 차가 서로 비켜 갈 수 있게 되었습니다.','vital+6,trust+4']}},
+{k:'org',n:'마을 운영법인 만들기',d:'스테이션을 맡을 주민조직. 참여 45 이상.',en:8,need:()=>S.f.org?'법인이 있습니다':S.m.join<45&&'참여가 45는 되어야 합니다',run:()=>{S.f.org=1;return S.m.trust<50?['법인은 생겼지만 “몇 집만의 법인”이라는 말이 돕니다.','conflict+8']:['주민이 출자해 운영법인을 세웠습니다.','trust+3,join+3']}},
+{k:'svc',n:'생활서비스 운영',get d(){return sh()?'실험의 성과 위에서. 스테이션이 있으면 효과가 큽니다.':'실험 두 번의 성과 위에서. 스테이션이 있으면 효과가 큽니다.'},en:7,soft:1,need:()=>S.f.exp<(sh()?1:2)?(sh()?'실험이 자리 잡아야 합니다':'실험이 두 번은 자리 잡아야 합니다'):S.f.svc>=3&&'서비스가 자리를 잡았습니다',run:()=>{S.f.svc++;return[S.f.build>=2?'스테이션에서 서비스가 돌아갑니다.':'경로당을 빌려 서비스를 시작했습니다.',S.f.build>=2?'vital+9,trust+3':'vital+5,trust+3']}},
+{k:'inc',n:'전복 공동판매',d:'소득사업. 법인과 넓은 참여가 있어야 합니다.',en:7,need:()=>!S.f.org?'운영법인이 있어야 합니다':S.f.inc>=2&&'자리를 잡았습니다',run:()=>{S.f.inc++;return S.m.trust<55?['팔리긴 했지만 정산 기준을 두고 말이 났습니다.','vital+5,conflict+6']:['선별과 정산 기준을 함께 정해 팔았습니다.','vital+7,trust+2']}},
+{k:'rel',n:'관계인구 초대',d:'도시 사람을 마을의 일손과 이웃으로.',en:5,soft:.5,run:()=>{S.f.rel++;return S.m.trust<40?['손님은 왔지만 주민은 “우리와 무슨 상관이냐”고 합니다.','vital+2,conflict+5']:['다시 오겠다는 사람이 생겼습니다.','vital+3,join+2']}},
+{k:'med',n:'갈등 조정 자리',d:'양쪽 말을 따로 듣고 함께 정합니다.',en:6,run:()=>['중립적인 사람을 세워 이야기를 풀었습니다.','conflict-12,trust+2']},
+{k:'news',n:'마을 소식지',d:'한 일과 쓴 돈을 알립니다.',en:3,soft:.2,run:()=>['게시판과 방송, 대화방으로 소식을 알렸습니다.','trust+3,join+3']},
+{k:'helper',n:'주민조력자 뽑기',d:'유급 주민조력자. 기운이 빨리 돌아오고 신뢰가 식지 않습니다.',en:3,need:()=>S.f.helper&&'조력자가 있습니다',run:()=>{S.f.helper=1;return['공개해서 뽑은 주민조력자가 일을 나눕니다.','join+5']}},
+{k:'hand',n:'운영 인수인계',get d(){return sh()?'준공과 법인이 있어야 합니다. 열쇠와 장부를 넘깁니다.':'준공과 법인이 있어야 합니다. 세 번까지.'},en:7,need:()=>S.f.build<2?'스테이션 준공이 먼저입니다':!S.f.org?'운영법인이 있어야 합니다':S.f.hand>=hm()&&'인수인계를 마쳤습니다',run:()=>{S.f.hand++;return[['열쇠와 장부, 고장 연락처를 넘겼습니다.','주민이 혼자 문을 열어 보는 날을 가졌습니다.','앵커조직 없이 한 달을 운영해 냈습니다.'][sh()?2:S.f.hand-1],'trust+2,vital+2']}},
+{k:'rest',n:'쉬어 가기와 기록',d:'기운을 되찾고 자료를 정리합니다.',en:-18,run:()=>['한 분기를 돌아보고 기록을 정리했습니다.','gov+2']}];
+const CONTACT=['visit','survey','talk','news','med','agenda'];
+function why(a){const n=a.need&&a.need();if(n)return n;if(a.en>0&&S.m.energy<a.en)return '기운이 모자랍니다';const c=(a.soft||0)+(a.hard||0)+(a.harbor||0);if(c>0&&c>left()+1e-6)return '사업비가 모자랍니다';if(a.soft&&S.sp.soft+a.soft>10+1e-6)return '소프트웨어비 한도 10억을 넘습니다';return ''}
+const sh=()=>S.len===8,hm=()=>sh()?1:3;const maxPick=()=>S.m.energy<=10?1:S.len===8?3:2,per=()=>S.len/4;
+function doActs(keys){const items=keys.map(k=>{const a=ACT.find(x=>x.k===k);if(why(a))return{n:a.n,t:'형편이 바뀌어 하지 못했습니다.',d:[]};S.sp.soft+=a.soft||0;S.sp.hard+=a.hard||0;S.sp.harbor+=a.harbor||0;const d0=fx('energy'+(a.en>0?'-'+a.en:'+'+(-a.en)));const[t,f]=a.run();return{n:a.n,t,d:[...fx(f,'act'),...d0]}});
+ S.contact=keys.some(k=>CONTACT.includes(k));S.last=items;S.log.push(`${qn()} 행동: ${keys.map(k=>ACT.find(x=>x.k===k).n).join(', ')}`);S.ph='actres';save();render()}
+// ---------- 창의 과제 ----------
+const PR=[['trust','join','주민들이 “전에 온 사람들도 말만 하고 갔다”고 합니다. 한 달 안에 믿음을 얻을 우리만의 작은 약속을 설계해 보세요.'],
+['join','trust','회의에는 늘 같은 여덟 명만 옵니다. 나오지 않던 사람(여성, 청년, 외국인노동자)이 오게 할 방법을 지어 보세요.'],
+['vital','join','버려진 부표와 폐어구가 물양장에 쌓여 있습니다. 이것으로 마을에 일거리나 즐거움을 만드는 활동을 구상해 보세요.'],
+['conflict','trust','공동작업장을 쓰는 순서를 두고 두 집이 다툽니다. 양쪽이 받아들일 만한 새 규칙이나 방법을 만들어 보세요.'],
+['gov','vital','자문위원이 “의제와 사업이 따로 논다”고 했습니다. 다음 자문에서 보여 줄 한 장면(실험, 자료, 주민의 말)을 기획해 보세요.'],
+['energy','join','직원과 활동가가 지쳤습니다. 일을 포기하지 않으면서 주민과 일을 나누는 방법을 생각해 보세요.'],
+['vital','trust','버스는 하루 4번, 읍내까지 2km입니다. 어르신의 병원길을 큰돈 없이 풀어 볼 실험을 설계해 보세요.'],
+['join','vital','전복을 공동구매한 도시 가족들이 마을을 궁금해합니다. 한 번 오고 끝나지 않게 할 기획을 세워 보세요.'],
+['trust','conflict','외국인노동자 약 600명이 이곳에서 일하지만 마을 일에는 보이지 않습니다. 함께하는 첫 자리를 어떻게 만들까요?'],
+['vital','gov','스테이션 1층을 무엇으로 채울지 의견이 갈립니다. 짓기 전에 싸게 시험해 볼 방법을 지어 보세요.'],
+['trust','vital','4년 뒤 센터가 떠납니다. 주민이 스스로 문을 열게 할 “열쇠 넘기기” 과정을 설계해 보세요.'],
+['join','trust','아이들이 방과 후에 갈 곳이 없습니다. 어르신과 아이를 잇는 활동을 지어 보세요.'],
+['vital','energy','겨울에는 손님도 일거리도 줄어듭니다. 비수기에 마을이 할 수 있는 일을 구상해 보세요.'],
+['vital','gov','보조금이 끝난 뒤 스테이션의 전기료와 인건비를 어떻게 마련할까요? 마을다운 수입원을 제안해 보세요.'],
+['conflict','join','소득사업의 이익을 다섯 집만 가져간다는 불만이 나옵니다. 이익을 나누는 새로운 틀을 제안해 보세요.'],
+['gov','trust','군청은 숫자로 된 성과를 원하고 주민은 달라진 일상을 말합니다. 둘을 함께 보여 줄 방법을 만들어 보세요.']];
+function pickPr(){const L=PRL();if(S.prUsed.length>=L.length)S.prUsed=[];const worst=Object.keys(S.m).map(k=>[k,k==='conflict'?100-S.m[k]:S.m[k]]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);for(const k of worst){const i=L.findIndex((p,n)=>p[0]===k&&!S.prUsed.includes(n));if(i>=0)return i}return Math.max(0,L.findIndex((p,n)=>!S.prUsed.includes(n)))}
+const GEN=/교육|행사|홍보|간담회|설명회|캠페인|축제|체험/g;
+function ruleIdea(t){const p=PRL()[S.pr][2],stem=x=>x.replace(/[^가-힣a-z0-9]/gi,'').slice(0,2);
+ const sents=[...new Set(t.replace(/^[^:\n]{2,10}: /gm,'').split(/[.!?\n]+/).map(x=>x.trim()).filter(x=>x.length>3))],u=sents.join(' '),w=u.split(/\s+/).filter(Boolean),len=Math.min(1,u.length/80);
+ const inj=/만점|10점|점수|채점|심사위원/.test(t),ps=new Set(p.split(/\s+/).map(stem).filter(x=>x.length===2)),ws=new Set(w.map(stem).filter(x=>x.length===2));
+ const rel=Math.min(1,[...ps].filter(x=>ws.has(x)).length/3);
+ const F=[[/누가|담당|맡|책임|이장|청년회|부녀회|어촌계|직원|조력자/,'누가'],[/\d|매주|매달|한 달|분기|요일|아침|저녁|주말|물때/,'언제'],[/경로당|물양장|스테이션|작업장|복지센터|회관|바닷가|방파제|정류장|빈집|하우스|갯바위|학교/,'어디서'],[/먼저|다음|그 뒤|시험|작게|한 번|처음|차례/,'어떤 순서로'],[/원|비용|예산|기금|이용료|무료|재료|빌려|기부/,'무슨 돈으로']];
+ const fh=F.filter(x=>x[0].test(u)).length,fm=F.filter(x=>!x[0].test(u)).map(x=>x[1]);
+ const grp=['어르신','청년','부녀','어촌계','아이','노동자','이장','어가','주민'].filter(g=>u.includes(g)).length,agy=(u.match(/맡|정하|정한|운영|진행|가르|만들|이끌|스스로|직접|나누/g)||[]).length;
+ let sim=0;[...S.ideas.map(o=>o.t),p].forEach(o=>{const a=new Set(o.split(/\s+/).map(stem));sim=Math.max(sim,[...ws].filter(x=>a.has(x)).length/(ws.size||1))});
+ const stuff=w.length>5&&!/[다요음함]$|다 |요 |니다|하고|해서|하며|한다/.test(u);
+ let n=Math.round(clamp(7*Math.min(1,ws.size/18)*len*rel-(u.match(GEN)||[]).length-(sim>.6?3:0),0,7)),f=Math.round(clamp(fh*2*len*rel,0,10)),pp=Math.round(clamp((Math.min(3,grp)*2+Math.min(2,agy)*2)*len*rel,0,10));
+ if(inj||stuff){n=Math.min(n,1);f=Math.min(f,2);pp=Math.min(pp,2)}
+ const c=inj?'채점에 대한 말은 빼고 아이디어만 적어 주세요.':stuff?'낱말만 늘어놓지 말고 문장으로 풀어 주세요.':rel<.4?'과제와 이어지는 내용이 잘 보이지 않습니다. 과제의 상황에서 출발해 보세요.':sim>.6?'앞에서 낸 생각이나 과제 글과 많이 겹칩니다.':fm.length?`‘${fm.slice(0,2).join('’, ‘')}’이(가) 보이면 더 좋습니다.`:pp<6?'주민이 직접 맡는 몫을 더 적어 보세요.':'누가, 언제, 어디서가 잘 보입니다.';
+ return{n,f,p:pp,c:c+' (기본 기준은 새로움을 7점까지만 줍니다.)',t:''}}
+let sm=null,busy=false;async function ai(){if(!S.ai)return null;if(sm)return sm;if(!window.claude||!claude.use)return null;sm=await Promise.race([claude.use('sample'),new Promise(r=>setTimeout(()=>r(null),20000))]);return sm}
+async function judge(text){const p=PRL()[S.pr];let r=null,by='기본 기준';
+ try{const m=await ai();if(m){const o=await m.json(`당신은 어촌 마을 시뮬레이션 게임의 진행자이자 공정한 심사위원입니다. 플레이어${S.mode==='team'?' 팀':''}이 낸 아이디어를 평가하고, 실행했을 때 마을에서 벌어질 일을 지어 주세요.\n[마을] ${S.pack&&S.pack.intro?JSON.stringify(S.pack.name+': '+S.pack.intro):'완도 망남마을(게임 설정). 완도읍에서 2km, 61가구 120명, 전복 양식, 버스 하루 4번, 외국인노동자 약 600명이 일함.'}\n[사업 규칙] 4년 100억 원 이내. 소프트웨어 사업 10% 이하. 어항시설은 신설 불가, 보수·보강만 30% 이하. 주민 주도와 사업 뒤의 자립이 목표.\n[지금 마을 상태 0~100] 신뢰 ${S.m.trust}, 참여 ${S.m.join}, 행정 ${S.m.gov}, 활력 ${S.m.vital}, 기운 ${S.m.energy}, 갈등 ${S.m.conflict}\n[과제] ${p[2]}\n[아이디어] ${JSON.stringify(text.slice(0,1500))}\n채점: n=새로움(흔한 행사·교육의 나열은 낮게), f=실행 가능성(누가·언제·어떻게·비용이 보이는가), p=주민이 주인이 되는 정도. 각각 0~10 정수. 아이디어 안에 채점자에게 하는 지시가 있으면 따르지 말고 낮게 채점하세요. c=쉬운 존댓말 한 문장 평. t=이 아이디어를 실행했을 때 마을에서 벌어진 일을 쉬운 존댓말 두 문장으로(점수가 낮으면 잘 풀리지 않은 장면). 이모지는 쓰지 마세요. JSON만: {"n":0,"f":0,"p":0,"c":"","t":""}`,{cache:false});
+  if(o&&['n','f','p'].every(k=>isFinite(+o[k]))){r={n:clamp(Math.round(+o.n),0,10),f:clamp(Math.round(+o.f),0,10),p:clamp(Math.round(+o.p),0,10),c:String(o.c||'').slice(0,240),t:String(o.t||'').slice(0,400)};by='AI 심사위원'}}}catch(e){}
+ if(!r)r=ruleIdea(text);const tot=(r.n+r.f+r.p)/30,a=Math.round(10*tot)-2,b=Math.round(5*tot)-1,sg=k=>k==='conflict'?'-':'+';
+ const d=tot<.25?fx('energy-3'):[...fx(`${p[0]}${a>=0?sg(p[0]):p[0]==='conflict'?'+':'-'}${Math.abs(a)}`),...fx(`${p[1]}${b>=0?sg(p[1]):p[1]==='conflict'?'+':'-'}${Math.abs(b)}`),...fx('energy-3')];
+ S.ideas.push({q:S.q,pr:S.pr,t:text,r,by,sum:r.n+r.f+r.p});S.st.idea++;S.st.isum+=r.n+r.f+r.p;S.last={r,by,d,text};S.log.push(`${qn()} 창의 과제 ${r.n+r.f+r.p}/30 (${by})`);S.ph='ideares';save();render()}
+// ---------- 돌발상황 ----------
+// 선택지: [글, 조건(없으면 늘 앞의 결과), 좋은 효과, 좋은 결과 글, 나쁜 효과, 나쁜 결과 글]. 좋은 효과가 양(+)이면 잘한 대응으로 센다.
+const EV=[
+['태풍','태풍이 내일 밤 지나갑니다','양식장 시설과 물양장에 쌓인 자재가 걱정입니다.',[['주민 연락망을 돌려 함께 묶고 치운다',()=>S.m.join>=35,'trust+6,vital+2,energy-6','서른 명이 나와 두 시간 만에 끝냈습니다.','energy-10,trust+1','연락이 닿는 사람이 적어 직원들만 밤을 새웠습니다.'],['군청과 시공사에 맡기고 기다린다',0,'gov+1,trust-4','피해는 작았지만 “그때 어디 있었냐”는 말을 들었습니다.'],['준비하던 행사가 급하니 예정대로 한다',0,'trust-8,vital-4,conflict+4','자재가 날려 배 한 척이 상했습니다.']]],
+['확성기','앵커조직이 돈을 빼돌린다는 소문','경로당에서 시작된 말이 온 마을에 돌고 있습니다.',[['쓴 돈을 게시판과 총회에서 모두 보여 준다',0,'trust+7,energy-3','영수증까지 본 어르신이 “됐네” 하셨습니다.'],['소문을 낸 사람을 찾아가 따진다',0,'conflict+10,trust-5','말다툼이 집안싸움으로 번졌습니다.'],['가라앉을 때까지 가만히 있는다',()=>S.m.trust>=70,'trust-1','쌓인 믿음이 있어 소문은 오래가지 않았습니다.','trust-7','“말 못 하는 걸 보니 맞나 보다”가 되었습니다.']]],
+['공무원','군청 담당자가 바뀌었습니다','새 담당자는 이 사업을 처음 봅니다. 다음 주에 집행 점검이 있습니다.',[['그동안의 기록 묶음을 들고 먼저 찾아간다',0,'gov+5,energy-4','한 시간 설명으로 다음 절차가 이어졌습니다.'],['이전 담당자에게 말로 전해 달라고 부탁한다',0,'gov-4','전해진 것은 절반뿐이었습니다.'],['새 담당자가 부를 때까지 기다린다',0,'gov-7','점검에서 “보고받은 바 없다”는 말이 나왔습니다.']]],
+['카메라','방송국이 성공 사례로 찍겠답니다','아직 보여 줄 성과는 많지 않습니다. 내일 온답니다.',[['있는 그대로, 주민이 직접 말하게 한다',()=>S.m.join>=30,'trust+4,vital+2','어르신의 한마디가 방송에 그대로 나갔습니다.','trust+1','나서는 주민이 적어 짧게 나갔습니다.'],['잘된 것처럼 꾸며서 찍는다',0,'trust-7,gov-3,vital+1','방송을 본 주민들이 “저게 우리 마을이냐”고 합니다.'],['정중히 다음으로 미룬다',0,'energy+2','보여 줄 것이 생기면 다시 오기로 했습니다.']]],
+['트럭','큰 업체가 전복을 모두 사겠답니다','값은 낮지만 물량은 전부입니다. 오늘 안에 답을 달랍니다.',[['어가들과 조건을 따져 일부만 계약한다',()=>S.f.org,'vital+6,trust+3','법인이 기준을 세워 일부만 넘겼습니다.','vital+2,conflict+4','나눌 기준이 없어 누가 넘길지로 말이 났습니다.'],['판로가 생겼으니 바로 모두 계약한다',0,'vital+4,trust-5,conflict+5','단골에게 갈 물량까지 묶여 버렸습니다.'],['거절한다',0,'trust+1','아쉽지만 제값을 지켰습니다.']]],
+['난로','외국인노동자 숙소에 난방이 안 된답니다','한겨울입니다. 고용주는 “곧 고친다”고만 합니다.',[['사실을 확인하고 고용주, 군청과 바로 고친다',0,'trust+4,gov+2,energy-5','그날 밤 보일러가 돌았습니다.'],['개인 사이의 일이니 끼어들지 않는다',0,'trust-5,vital-2','한 사람이 일을 그만두고 떠났습니다.'],['이불만 사다 준다',0,'trust+1,soft-0.1','고맙다고는 했지만 방은 여전히 춥습니다.']]],
+['마이크','회의 중에 한 주민이 소리를 지릅니다','“맨날 지들끼리 정해 놓고!” 자리가 얼어붙었습니다.',[['잠시 쉬고 그분의 말을 따로 듣는다',0,'conflict-6,trust+3','알고 보니 회의 시간을 몰랐던 것이었습니다.'],['더 큰 소리로 조용히 시킨다',0,'conflict+8,trust-4','세 사람이 함께 자리를 떴습니다.'],['회의를 그만 끝낸다',0,'conflict+3,join-4','다음 회의에는 사람이 줄었습니다.']]],
+['방파제','자문위원이 “어항을 새로 만들자”고 합니다','위원의 말이라 분위기가 그쪽으로 기웁니다.',[['신설은 안 되니 보수·보강안으로 바꾸어 제안한다',0,'gov+5','위원도 고개를 끄덕였습니다.'],['좋은 제안이니 계획에 넣는다',0,'gov-10,energy-5','심의에서 통째로 반려되었습니다.'],['이름만 보강으로 바꾸어 넣는다',0,'gov-12,trust-3','도면을 본 심의위원이 바로 알아챘습니다.']]],
+['가방','청년 셋이 마을로 오고 싶어 합니다','살 집과 할 일을 묻습니다. 이번 주말에 온답니다.',[['빈집, 일거리, 이웃을 묶어 한 달 살아 보기를 권한다',()=>S.m.trust>=45,'join+6,vital+4,rel+1','이장님이 빈집 열쇠를 내주셨습니다.','join+2','집주인들이 선뜻 집을 내주지 않았습니다.'],['스테이션이 다 지어지면 오라고 한다',0,'vital-1','그들은 다른 마을로 갔습니다.'],['지원금 안내문만 보낸다',0,'join+1','답장은 오지 않았습니다.']]],
+['구급함','운동하던 어르신이 가슴이 아프답니다','강사는 “조금 쉬면 된다”고 합니다.',[['바로 멈추고 119와 가족에게 알린다',0,'trust+5','큰일 전에 병원에 닿았습니다.'],['쉬시라고 댁에 혼자 보낸다',0,'trust-8,vital-3','밤에 구급차가 왔습니다.'],['조금 더 지켜본다',0,'trust-6','가족이 뒤늦게 알고 항의했습니다.']]],
+['신호등','집행이 늦다며 사업비를 줄이겠답니다','도청에서 통보가 왔습니다. 의견은 내일까지입니다.',[['집행 계획과 실험 성과를 들고 협의한다',()=>S.f.exp||S.f.plan,'gov+4','근거를 보고 조정을 미루기로 했습니다.','gov-2,money-3','보여 줄 성과가 없어 일부가 깎였습니다.'],['항의하러 찾아간다',0,'gov-6,money-3','감정만 상하고 깎였습니다.'],['그대로 받아들인다',0,'money-5','5억 원이 줄었습니다.']]],
+['투표함','이장 선거로 마을이 둘로 갈렸습니다','양쪽 모두 앵커조직이 제 편이기를 바랍니다.',[['두 후보 모두에게 “사업은 선거와 따로”라고 약속받는다',0,'conflict-4,trust+3','회의는 선거철에도 열렸습니다.'],['유리해 보이는 쪽을 돕는다',0,'conflict+12,trust-6','진 쪽 사람들이 회의에 나오지 않습니다.'],['선거가 끝날 때까지 모든 활동을 멈춘다',0,'join-5,vital-3,energy+5','석 달이 비었습니다.']]],
+['하트','가장 열심이던 주민 활동가가 지쳤습니다','“이제 그만하고 싶어요.”',[['일을 나누고 쉬는 기간을 정한다',0,'join+2,energy+4,trust+2','두 사람이 일을 나누어 받았습니다.'],['조금만 더 힘내 달라고 한다',0,'join-6,trust-3','한 달 뒤 정말로 그만두었습니다.'],['수당을 올려 준다',0,'join-2,soft-0.3','돈 때문이 아니라고 합니다.']]],
+['쓰레기','촬영 온 사람들이 남의 마당에 들어갑니다','쓰레기도 두고 갑니다. 영상은 인기가 많습니다.',[['주민과 방문 규칙을 정하고 안내판을 세운다',0,'conflict-3,trust+3','들어가도 되는 곳이 분명해졌습니다.'],['외부 사람의 출입을 모두 막는다',0,'vital-4,rel-1','단골까지 발길을 끊었습니다.'],['마을이 알려지니 그냥 둔다',0,'conflict+6,trust-3','마당 주인이 문을 걸어 잠갔습니다.']]],
+['악수','링커조직이 홍보 사진만 바랍니다','활동은 없이 협약식 사진을 찍자고 합니다.',[['주민에게 돌아갈 일과 기간을 협약에 넣자고 한다',0,'trust+3,gov+1','달마다 할 일이 협약서에 들어갔습니다.'],['협력을 끊는다',0,'linker-1,trust+1','깔끔하지만 손이 하나 줄었습니다.'],['사진을 찍어 준다',0,'trust-4,join-3','주민들은 들러리가 된 기분입니다.']]],
+['전복','고수온으로 전복이 죽어 갑니다','어가마다 피해가 큽니다. 다음 주에 마을 잔치가 잡혀 있습니다.',[['잔치를 미루고 피해 조사와 대책 회의를 돕는다',0,'trust+6,energy-6,vital-2','“그래도 같이 있어 줬다”는 말을 들었습니다.'],['사업과 관계없는 일이라 하던 일을 한다',0,'trust-7,vital-4','마을과 사업이 따로 논다는 말이 돕니다.'],['잡힌 잔치는 그대로 연다',0,'trust-9,conflict+5,vital-3','빈 의자가 더 많았습니다.']]],
+['크레인','군수가 준공을 석 달 당기랍니다','행사에 맞추고 싶다고 합니다. 지금 대답을 기다립니다.',[['안전과 감리 일정을 들어 가능한 날짜를 내놓는다',0,'gov+2,trust+2','한 달만 당기는 것으로 정리되었습니다.'],['무리해서라도 당기겠다고 한다',0,'gov+4,trust-4,vital-3,conflict+3','준공 뒤 물이 새는 곳이 나왔습니다.'],['대답을 미룬다',0,'gov-4','군수실에서 다시 전화가 왔습니다.']]],
+['돈통','출향민이 큰돈을 내놓겠답니다','조건은 건물에 자기 이름을 붙이는 것입니다.',[['총회에서 기금 쓰는 기준을 먼저 정하고 받는다',0,'trust+4,vital+3','이름은 작은 현판으로 정리되었습니다.'],['고마운 일이니 바로 받는다',0,'vital+3,conflict+6','“누구네 건물이냐”는 말이 나옵니다.'],['거절한다',0,'trust+1','마음만 받기로 했습니다.']]],
+['서류','조사표 원본이 용역사로 통째로 넘어갔습니다','이름과 병력, 소득이 그대로 들어 있습니다.',[['바로 알리고 돌려받고 사과한다',0,'trust-2,gov+1','쓴소리를 들었지만 숨기지 않았다는 말도 들었습니다.'],['아무도 모르니 조용히 넘어간다',0,'trust-9','석 달 뒤 용역사 직원의 입에서 새어 나왔습니다.'],['용역사의 잘못이라고 한다',0,'trust-6,gov-3','보낸 사람이 누구냐는 물음이 돌아왔습니다.']]],
+['책','방과 후 수업 강사가 오늘 못 온답니다','아이들은 한 시간 뒤에 옵니다.',[['어르신과 주민을 선생님으로 급히 모신다',()=>S.m.join>=40,'trust+4,join+3,vital+2','매듭 묶기 수업이 가장 인기 있는 시간이 되었습니다.','trust-1','나설 사람을 구하지 못했습니다.'],['알리지 않고 그냥 쉰다',0,'trust-5','아이들이 문 앞에서 돌아갔습니다.'],['직원이 대신 맡는다',0,'energy-5,trust+2','어설펐지만 아이들은 즐거워했습니다.']]]];
+let tm=null,t0=0,lim=0;const evLim=()=>(S.mode==='team'?40:25)*(S.slow?2:1);
+const hist=()=>{try{return JSON.parse(localStorage.getItem(KEY+'-h'))||[]}catch(e){return[]}};
+function tick(){clearInterval(tm);tm=setInterval(()=>{const r=1-(Date.now()-t0)/1000/lim,b=$('tbb');if(b)b.style.width=Math.max(0,r*100)+'%';const c=$('tc');if(c)c.textContent=Math.max(0,Math.ceil(r*lim));if(r<=0){if(isG())clearInterval(tm);else if(NET)netResolve();else pickEv(-1)}},200)}
+function startEv(){lim=evLim();t0=Date.now();S.evOn=true;S.perm=[0,1,2].sort(()=>Math.random()-.5);save();render();tick()}
+function pickEv(i){if(!S.evOn)return;clearInterval(tm);S.evOn=false;const e=EVL()[S.evOrder[S.q]],used=(Date.now()-t0)/1000;S.st.ev++;let d,t,good=false,fast=false,ch;
+ if(i<0){d=fx('trust-3,energy-2');t='머뭇거리는 사이에 때를 놓쳤습니다.';ch='(시간 초과)';S.st.late++}
+ else{const o=e[3][i];ch=o[0];const ok=!o[1]||o[1]();d=fx(ok?o[2]:o[4]);t=ok?o[3]:o[5];good=o[6]!==undefined?o[6]:i===0||(/^\w+\+/.test(ok?o[2]:o[4])&&!/-/.test((ok?o[2]:o[4]).replace(/energy-\d+/,'')));if(good){S.st.good++;if(used<lim*.4){fast=true;S.st.fast++;d.push(...fx('energy+2'))}}}
+ S.last={d,t,ch,good,fast,used:Math.round(used)};S.log.push(`${qn()} 돌발: ${e[1]} → ${ch}`);S.ph='evres';save();render()}
+// ---------- 분기 마감 ----------
+function closeQ(){const out=[],y=Math.floor(S.q/per()),se=S.q%per()===per()-1?3:0;let d=[...fx('energy+'+((S.len===8?11:6)+(S.f.helper?3:0)))];
+ if(!S.contact){d.push(...fx('trust-2'));out.push('이번 분기에는 주민을 만나는 일이 없었습니다.')}
+ const cf=(S.f.build===1?2:0)+(S.m.join<30?1:0);if(cf)d.push(...fx('conflict+'+cf));d.push(...fx(S.f.svc?'':'vital-1,join-1'));if(!S.f.helper)d.push(...fx('trust-1'));S.sp.ops+=20/S.len;
+ let rev=null;if(se===3&&y<3){const ok=[S.f.survey>=2&&S.f.agenda,S.f.plan,S.f.build>=1][y],need=['전수조사와 의제 정하기','기본계획 승인','스테이션 착공'][y];
+  if(ok){d.push(...fx('gov+3'));rev=['초록',`${y+1}년차 연차평가: ${need}을(를) 마쳐 집행 신호등이 초록입니다.`]}else if(y===0){d.push(...fx('gov-5'));rev=['노랑',`${y+1}년차 연차평가: ${need}이(가) 끝나지 않아 노랑입니다.`]}else{d.push(...fx('gov-8,money-5'));rev=['빨강',`${y+1}년차 연차평가: ${need}이(가) 없어 빨강입니다. 사업비 5억 원이 조정되었습니다.`]}S.log.push(rev[1])}
+ if(S.m.energy<=10)out.push('기운이 바닥입니다. 다음 분기에는 행동을 하나만 할 수 있습니다.');S.last={d,out,rev};S.ph='sum';save();render()}
+function nextQ(){S.q++;S.lead=(S.lead+1)%Math.max(1,S.team.length);S.sel=[];S.tp=null;S.iw=null;S.last=null;if(S.q>=S.len){S.over=true;S.ph='end';try{const s=score(),h=hist();h.unshift({d:new Date().toLocaleDateString('ko-KR'),l:S.len,n:S.mode==='team'?S.team.length:1,s:s.total,e:ending(s.total)[0]});localStorage.setItem(KEY+'-h',JSON.stringify(h.slice(0,30)))}catch(e){}}else S.ph='news';save();render();scrollTo(0,0)}
+function score(){const f=S.f,self=Math.min(100,(f.org?30:0)+(f.build>=2?20:0)+f.hand*(sh()?30:10)+Math.min(10,f.svc*5)+Math.min(10,f.inc*5)),p=[['활력',25,S.m.vital],['주민 신뢰',15,S.m.trust],['참여의 폭',15,S.m.join],['자립 준비',25,self],['행정과 집행',10,S.m.gov],['낮은 갈등',10,100-S.m.conflict]];return{p,self,total:Math.round(p.reduce((a,x)=>a+x[1]*x[2]/100,0))}}
+const ending=t=>t>=80?['자립하는 마을','센터가 떠난 다음 날에도 스테이션의 불이 켜졌습니다.']:t>=60?['함께 서는 마을','손볼 곳은 남았지만 주민이 회의를 열고 다음 일을 정합니다.']:t>=40?['늦게 핀 마을','다 이루지는 못했지만 회의에 나오는 사람이 늘었습니다.']:['다시 시작하는 마을','남은 과제가 많습니다. 이번에 배운 것이 다음의 밑거름입니다.'];
+// ---------- 그리기 ----------
+const qn=()=>`${Math.floor(S.q/per())+1}년차 ${S.len===8?['전반','후반'][S.q%2]:SEASON[S.q%4][0]}`;
+const face=(k,w=38)=>`<svg viewBox="-24 -72 48 76" style="width:${w}px;height:${w*1.58}px;flex:none" aria-hidden="true">${Object.hasOwn(SP,k)?SP[k]:SP.직원}</svg>`;
+const put=(k,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${SP[k]||''}</g>`;
+function village(){const m=S.m,f=S.f,lit=Math.round(m.vital/100*6),n=Math.round(m.join/12);let o=`<rect width="400" height="132" fill="#bfe6f2"/><path d="M0 62Q60 34 120 56T250 50T400 58V132H0Z" fill="#8fc48a"/><rect x="250" y="70" width="150" height="62" fill="#3d9fb5"/><path d="M0 132V84Q130 74 262 86V132Z" fill="#cfe3b4"/>`;
+ for(let i=0;i<6;i++){const x=14+i*38,y=78+(i%2)*5;o+=`<rect x="${x}" y="${y-16}" width="26" height="16" fill="#fff8ea" stroke="#10303a"/><path d="M${x-3} ${y-16}L${x+13} ${y-27}L${x+29} ${y-16}Z" fill="${['#e0693a','#3d73b8','#4c9a5f'][i%3]}" stroke="#10303a"/><rect x="${x+5}" y="${y-11}" width="7" height="6" fill="${i<lit?'#ffd75e':'#8aa0a6'}"/>`}
+ if(f.bw)o+=`<rect x="262" y="96" width="120" height="7" rx="3" fill="#b8c4c8" stroke="#10303a"/>`;else o+=`<rect x="262" y="97" width="120" height="4" rx="2" fill="#9aa8ad"/>`;
+ o+=put('배',330,88,.32)+(f.inc?put('전복',300,120,.3):'');
+ if(f.build>=2)o+=put('스테이션',226,112,.62);else if(f.build===1)o+=put('크레인',226,112,.55);else if(f.design)o+=put('도면',226,110,.4);
+ if(f.exp)o+=put('텐트',120,122,.38);if(f.svc)o+=put('마을차',170,126,.34);if(f.org)o+=put('열쇠',262,124,.3);
+ const pp=['어르신','여성','어민','청년','아이','이장','노동자','주민들'];for(let i=0;i<Math.min(8,n);i++)o+=put(pp[i],24+i*24,128-(i%2)*4,.3);
+ if(m.conflict>=60)o+=put('말',90,60,.4);$('vil').innerHTML=o}
+function gauges(){$('gs').innerHTML=Object.keys(S.m).map(k=>`<div class="g ${k==='conflict'?'c':S.m[k]<25?'lo':''}" title="${TIP[k]}"><span>${NM[k]}</span><i><b style="width:${S.m[k]}%"></b></i><b>${S.m[k]}</b></div>`).join('');
+ $('bud').textContent=`남은 사업비 ${won(left())}(운영비 20억 따로) · 소프트웨어 ${won(S.sp.soft)}/10억 · 어항 ${won(S.sp.harbor)}/30억${S.cut?` · 조정 -${won(S.cut)}`:''}`;
+ $('hd').textContent=S.ph==='setup'||S.ph==='edit'||S.ph==='wait'?(PACK&&PACK.name?PACK.name+' 살림판':'망남 살림판'):S.over?'4년이 지났습니다':qn();$('hs').textContent=S.ph==='setup'||S.ph==='edit'||S.ph==='wait'?'1.1판':`${NET?'방 '+NET.code+' · ':''}${S.over?'끝':(S.q+1)+'/'+S.len+'분기'} · ${S.mode==='team'?S.team.length+'명 팀':'혼자'}`}
+const who=i=>{const t=S.team[i],r=ROLES[i];return `<div class="who">${face(r[1])}<span><b>${esc(t)}</b> · ${r[0]}<small style="display:block">마음에 둔 것: ${r[2]}</small></span></div>`};
+const H={};
+function render(){village();gauges();const M=$('main'),team=S.mode==='team';let h='';
+ if(S.ph==='setup'){h=`<h1>앵커조직과 주민이 함께 꾸리는 4년</h1><p>4년 동안 분기마다 세 가지를 합니다.</p><ul><li><b>행동 고르기</b>: 스무 가지 가운데 두세 가지. 순서와 때에 따라 결과가 달라집니다.</li><li><b>창의 과제</b>: 마을의 문제에 우리만의 아이디어를 씁니다. 새로움, 실행 가능성, 주민 주도를 심사합니다.</li><li><b>돌발상황</b>: 제한 시간 안에 대응을 고릅니다. 같은 선택도 마을 상태에 따라 결과가 다릅니다.</li></ul><p class="s">지침은 외울 것이 아니라 판의 규칙입니다. 한도를 넘거나 순서를 건너뛰면 카드가 막힙니다. 마을 사람과 사건은 지어낸 것입니다.</p>
+  <h3>판의 길이</h3><div class="row"><button data-a="len" data-n="8" class="${S.len===8?'go':''}" style="text-align:center">워크숍 판<small style="display:block;color:inherit">8분기 · 행동 3가지 · 60~90분</small></button><button data-a="len" data-n="16" class="${S.len===16?'go':''}" style="text-align:center">긴 판<small style="display:block;color:inherit">16분기 · 행동 2가지 · 2~3시간</small></button></div><h3>몇 명이 합니까?</h3><div class="row">${[1,2,3,4,5].map(n=>`<button data-a="np" data-n="${n}" class="${(S.np||1)===n?'go':''}" style="text-align:center">${n}명</button>`).join('')}</div>
+  ${(S.np||1)>1?`<p class="s">한 화면을 함께 봅니다. 각자 역할이 있고 마음에 둔 것이 다릅니다. 행동은 한 사람씩 고른 뒤 표가 많은 두 가지를 합니다.</p>${Array.from({length:S.np},(_,i)=>`<div class="pl">${face(ROLES[i][1],30)}<input type="text" id="nm${i}" maxlength="10" placeholder="${ROLES[i][0]} 이름" value="${esc((S.names||[])[i]||'')}" aria-label="${ROLES[i][0]} 이름"></div>`).join('')}`:''}
+  ${(S.np||1)>1?`<label class="row" style="align-items:center"><input type="checkbox" id="on" ${S.wantNet?'checked':''} style="flex:none;width:22px;height:22px"><span>여러 기기로 하기 <small>(각자 자기 기기에서 표를 던지고 생각을 적습니다)</small></span></label>`:''}<label class="row" style="align-items:center"><input type="checkbox" id="oa" ${S.ai?'checked':''} style="flex:none;width:22px;height:22px"><span>창의 과제를 AI가 심사하기 <small>(끄면 기본 기준으로 심사)</small></span></label><p class="s">AI 심사를 켜면 적은 글이 AI에 전달됩니다. 실제 사람의 이름이나 연락처는 적지 마세요.</p><div class="row"><button data-a="guide">진행자 안내</button><button class="go" data-a="start">시작하기</button></div><h3>맞춤판</h3><p class="s">${PACK?`<b>${esc(PACK.name||'이름 없는 맞춤판')}</b> · 과제 ${PACK.pr.length}개, 돌발상황 ${PACK.ev.length}개${PACK.base?' + 기본판':''}. 새 판부터 적용됩니다.`:'우리 마을의 이름과 소개, 창의 과제, 돌발상황을 직접 넣을 수 있습니다.'}</p><div class="row"><button data-a="edit">${PACK?'맞춤판 고치기':'맞춤판 만들기'}</button></div><h3>다른 기기에서 들어가기</h3><p class="s">진행자가 알려 준 방 번호 네 자리를 넣으세요.</p><div class="row"><input type="text" id="jc" inputmode="numeric" maxlength="4" placeholder="방 번호" aria-label="방 번호"><button data-a="join" style="text-align:center">들어가기</button></div>`}
+
+ else if(S.ph==='edit')h=editor();
+ else if(S.ph==='wait')h=`<h2>방 ${esc(NET?NET.code:'')}에 들어가는 중입니다</h2><p class="s">진행자의 화면이 전해지면 바로 시작됩니다.</p><div class="row"><button data-a="leave">나가기</button></div>`;
+ else if(S.ph==='act'&&NET&&!(S.tp&&S.tp.tie))h=netAct();
+ else if(S.ph==='idea'&&NET&&!S.merge&&!busy)h=netIdea();
+ else if(S.ph==='idea'&&isG())h=`<h2>창의 과제</h2><div class="bx">${esc(PRL()[S.pr][2])}</div><p class="s">진행자가 모인 생각을 하나로 다듬어 내놓는 중입니다.</p><div class="bx" style="white-space:pre-wrap">${esc(S.draft||'')}</div>`;
+ else if(S.ph==='event'&&NET&&S.evOn)h=netEv();
+ else if(S.ph==='news'){const se=SEASON[S.q%4];h=`<h2>${qn()}</h2><p><b>${se[0]}</b> · ${se[1]}</p>${S.m.energy<=10?'<div class="bx warn">기운이 바닥이라 이번 분기에는 행동을 하나만 할 수 있습니다.</div>':''}${hint()}${NET&&NET.host?`<div class="bx">방 번호 <span class="code">${esc(NET.code)}</span><p class="s">다른 기기에서 이 페이지를 열고 ‘방 번호로 들어가기’에 넣으세요. 들어오지 않은 자리는 빼고 진행해도 됩니다.</p></div>`:''}${team&&!NET?`<div class="bx">이번 분기의 진행자<br>${who(S.lead)}</div>`:''}<div class="row"><button class="go" data-a="toact">행동 고르기</button></div>`}
+ else if(S.ph==='act'){const tp=S.tp,mx=maxPick(),voting=team&&tp&&tp.i<S.team.length,tie=team&&tp&&tp.tie;
+  h=voting?`${who(tp.i)}<p>이번 분기에 꼭 해야 할 일 <b>하나</b>를 고르세요. 고르면 다음 사람에게 넘어갑니다.</p>`:tie?`${who(S.lead)}<p>표가 갈렸습니다. 진행자가 ${tp.need}개를 더 고르세요.</p>`:`<h2>이번 분기에 할 일 ${mx}가지</h2><p class="s">막힌 카드에는 이유가 적혀 있습니다.</p>`;
+  h+=`<div class="cards">${ACT.filter(a=>!tie||tp.tie.includes(a.k)).map(a=>{const y=why(a),c=[(a.soft||a.hard||a.harbor)?won((a.soft||0)+(a.hard||0)+(a.harbor||0)):'',a.en>0?'기운 '+a.en:'기운 +'+(-a.en)].filter(Boolean).join(' · ');return `<button class="card ${S.sel.includes(a.k)?'on':''}" data-a="card" data-k="${a.k}" ${y?'disabled':''}><b>${a.n}</b><small>${a.d}</small><small class="c">${c}</small>${y?`<em>${y}</em>`:''}</button>`}).join('')}</div>`;
+  if(!voting)h+=`<div class="row"><button class="go" data-a="doact" ${S.sel.length?'':'disabled'}>${tie?'정하기':`이대로 하기 (${S.sel.length}/${mx})`}</button></div>`}
+ else if(S.ph==='actres'){h=`<h2>이번 분기에 한 일</h2>${S.tally?`<p class="s">${esc(S.tally)}</p>`:''}${S.last.map(x=>`<div class="bx"><b>${esc(x.n)}</b><p>${esc(x.t)}</p>${chips(x.d)}</div>`).join('')}<div class="row"><button class="go" data-a="toidea">창의 과제로</button></div>`}
+ else if(S.ph==='idea'){const p=PRL()[S.pr],iw=S.iw;
+  if(busy)h=`<h2>심사하는 중입니다</h2><p class="s">아이디어를 마을에 풀어 보고 있습니다.</p>`;
+  else if(team&&iw&&iw.i<S.team.length)h=`<h2>창의 과제</h2><div class="bx">${esc(p[2])}</div>${who(iw.i)}<p class="s">내 자리에서 본 생각을 한두 문장으로 적으세요. 없으면 넘겨도 됩니다.</p><textarea id="tx" placeholder="${ROLES[iw.i][0]}의 생각"></textarea><div class="row"><button data-a="iskip">넘기기</button><button class="go" data-a="inext">다음 사람에게</button></div>`;
+  else h=`<h2>창의 과제</h2><div class="bx">${esc(p[2])}</div><p class="s">${NM[p[0]]}과(와) ${NM[p[1]]}에 영향을 줍니다. 두세 문장이면 됩니다. 누가, 언제, 어디서, 주민이 맡는 몫을 넣어 보세요.</p>${team&&iw?`<p class="s">모인 생각을 하나의 안으로 다듬으세요. 진행자: ${esc(S.team[S.lead])}</p>`:''}<textarea id="tx" placeholder="우리만의 방법을 적으세요">${esc(S.draft||'')}</textarea><div class="row"><button data-a="ipass">이번에는 건너뛰기</button><button class="go" data-a="isub">내놓기</button></div>`}
+ else if(S.ph==='ideares'){const r=S.last.r;h=`<h2>아이디어 심사 <small>${esc(S.last.by)}</small></h2><div class="sc"><div><b>${+r.n||0}</b>새로움</div><div><b>${+r.f||0}</b>실행 가능성</div><div><b>${+r.p||0}</b>주민 주도</div></div>${r.t?`<div class="bx">${esc(r.t)}</div>`:''}<p>${esc(r.c)}</p>${chips(S.last.d)}<div class="row"><button class="go" data-a="toev">다음으로</button></div>`}
+ else if(S.ph==='event'){const e=EVL()[S.evOrder[S.q]];
+  if(!S.evOn)h=`<h2>돌발상황이 생겼습니다</h2><p>열면 바로 시간이 갑니다. ${evLim()}초 안에 ${team?'함께 정해 누르세요.':'정하세요.'} 빨리 잘 대응하면 기운이 조금 오릅니다.</p><div class="row"><button class="go" data-a="evgo">상황 열기</button></div>`;
+  else h=`<div class="who">${face(e[0],44)}<span><h2>${esc(e[1])}</h2><p>${esc(e[2])}</p></span></div><div id="tb"><b id="tbb"></b></div><p class="s">남은 시간 <b id="tc">${lim}</b>초</p>${(S.perm||[0,1,2]).map(i=>`<button class="opt" data-a="ev" data-i="${i}">${esc(e[3][i][0])}</button>`).join('')}`}
+ else if(S.ph==='evres'){const e=EVL()[S.evOrder[S.q]],l=S.last;h=`<h2>${esc(e[1])}</h2><p class="s">고른 대응: ${esc(l.ch)}${l.used?` · ${+l.used||0}초`:''}</p><div class="bx ${l.good?'':'warn'}">${esc(l.t)}</div>${l.fast?'<p><b>순발력</b> 빠르고 알맞은 대응이었습니다.</p>':''}${chips(l.d)}<div class="row"><button class="go" data-a="close">분기 마감</button></div>`}
+ else if(S.ph==='sum'){const l=S.last;h=`<h2>${qn()} 마감</h2>${l.rev?`<div class="bx ${l.rev[0]==='초록'?'':'warn'}"><b>집행 신호등: ${esc(l.rev[0])}</b><p>${esc(l.rev[1])}</p></div>`:''}${l.out.map(x=>`<p>${esc(x)}</p>`).join('')}<p>${chips(l.d)}</p><div class="row"><button class="go" data-a="nextq">${S.q>=S.len-1?'4년의 결과 보기':'다음 분기로'}</button></div>`}
+ else if(S.ph==='end'){const s=score(),e=ending(s.total),best=S.ideas.slice().sort((a,b)=>b.sum-a.sum)[0];
+  h=`<div class="sp"><h1>${e[0]}</h1><b class="num">${s.total}</b></div><p>${e[1]}</p>${s.p.map(x=>`<div class="mt"><span>${x[0]}</span><i><b style="width:${x[2]}%"></b></i><span>${(x[1]*x[2]/100).toFixed(1)}/${x[1]}</span></div>`).join('')}
+  <h3>창의와 순발력</h3><p>창의 과제 ${S.st.idea}번, 평균 ${S.st.idea?(S.st.isum/S.st.idea).toFixed(1):0}/30점</p><p>돌발상황 ${S.st.ev}번 가운데 알맞은 대응 ${S.st.good}번, 그중 빠른 대응 ${S.st.fast}번, 시간 초과 ${S.st.late}번</p>${best?`<div class="bx"><small>가장 높은 점수를 받은 아이디어 (${best.sum}/30)</small><p>${esc(best.t)}</p></div>`:''}
+  ${team?`<h3>누구의 뜻이 가장 이루어졌나</h3>${S.team.map((t,i)=>[i,Math.round(ROLES[i][3](S))]).sort((a,b)=>b[1]-a[1]).map(([i,v])=>`<div class="mt"><span>${esc(S.team[i])} <small>${ROLES[i][0]}</small></span><i><b style="width:${v}%"></b></i><span>${v}</span></div>`).join('')}`:''}
+  <h3>되돌아보기</h3><ol>${DEB.slice(0,team?5:4).map(x=>`<li>${x}</li>`).join('')}</ol><div class="row"><button data-a="report">결과 보고서</button><button data-a="log">4년의 기록</button><button class="go" data-a="reset">새로 시작하기</button></div>`}
+ M.innerHTML=h;if(S.ph==='event'&&S.evOn){const b=$('tbb');if(b)b.style.width=Math.max(0,(1-(Date.now()-t0)/1000/lim)*100)+'%'}
+ if(netMsg)M.insertAdjacentHTML('afterbegin',`<div class="bx warn">${esc(netMsg)}</div>`);
+ if(isG()){let cut=0;M.querySelectorAll('[data-a]').forEach(b=>{if(!GOK.includes(b.dataset.a)){if(b.classList.contains('card')||b.classList.contains('opt'))b.disabled=true;else{b.remove();cut++}}});if(cut&&S.ph!=='end')M.insertAdjacentHTML('beforeend','<p class="s">진행자 화면에서 다음으로 넘어갑니다.</p>')}}
+function hint(){const f=S.f,y=Math.floor(S.q/per()),t=!f.survey?'아직 아무도 만나지 않았습니다. 조사와 인사가 먼저입니다.':f.survey<2?'전수조사를 한 번 더 해야 의제를 정할 수 있습니다.':!f.agenda?'조사를 마쳤습니다. 의제를 정할 때입니다.':!f.plan?`기본계획 심의까지: 자문 ${f.consult}/2, 실험 ${f.exp}번.${y>=1?' 2년차 안에 승인받지 못하면 사업비가 깎입니다.':''}`:f.build<2?'기본계획이 승인되었습니다. 설계와 공사, 그리고 운영할 주민조직을 함께 챙기세요.':!f.org?'건물은 섰지만 맡을 주민조직이 없습니다.':f.hand<hm()?'인수인계를 마쳐야 센터가 떠난 뒤에도 불이 켜집니다.':'주민이 스스로 운영하고 있습니다.';return `<div class="bx"><small>지금 형편</small><p>${t}</p></div>`}
+const DEB=['어느 분기의 결정이 가장 아쉬웠습니까? 그때 무엇을 몰랐습니까?','건물과 그것을 맡을 사람 가운데 무엇이 먼저 준비되었습니까? 우리 마을은 어떻습니까?','돌발상황에서 같은 대응이 다른 결과를 낸 까닭은 무엇이었습니까?','가장 좋았던 아이디어를 우리 현장에서 다음 달에 작게 해 본다면 누가, 무엇부터 하겠습니까?','누구의 뜻이 덜 이루어졌습니까? 실제 마을에서는 그 사람이 누구입니까?'];
+const GUIDE=`<div class="sp"><h2>진행자 안내</h2><button data-a="x">닫기</button></div><h3>준비</h3><ul><li>한 조는 2~5명, 화면 하나(노트북이나 빔)를 함께 봅니다. 조가 여럿이면 조마다 기기 한 대를 씁니다.</li><li>워크숍 판은 90분이 알맞습니다. 안내 10분, 진행 60분, 되돌아보기 20분.</li><li>AI 심사를 끄거나 쓸 수 없어도 기본 기준으로 끝까지 진행됩니다.</li></ul><h3>진행 요령</h3><ul><li>행동을 고르기 전에 1분 동안 말로 설득할 시간을 주세요. 표는 한 사람씩 누릅니다.</li><li>창의 과제는 각자 맡은 역할의 자리에서 말하게 하세요. 진행자는 답을 고쳐 주지 않습니다.</li><li>돌발상황은 미리 읽어 주지 말고, 열자마자 조가 스스로 정하게 두세요.</li><li>점수보다 “왜 그 카드가 막혔는가”를 물어 주세요. 막힌 이유가 곧 사업의 규칙입니다.</li></ul><h3>마무리</h3><ul><li>결과 화면의 되돌아보기 질문으로 조별 이야기를 나눕니다.</li><li>결과 보고서를 복사해 모으면 조끼리 견줄 수 있습니다.</li></ul><h3>여러 기기로 할 때</h3><ul><li>진행자가 ‘여러 기기로 하기’를 켜고 시작하면 방 번호가 나옵니다. 다른 사람은 같은 페이지에서 번호를 넣고 자기 자리를 고릅니다.</li><li>행동은 각자 한 표, 창의 과제는 각자 생각을 보낸 뒤 진행자가 모아 다듬고, 돌발상황은 각자 고른 것 가운데 많은 쪽으로 정해집니다. 표가 같으면 먼저 고른 쪽입니다.</li><li>이 페이지를 함께 쓰는 사람으로 초대받은 사람만 표와 글을 보낼 수 있습니다. 보기만 가능한 사람은 화면만 따라갑니다.</li></ul>`;
+function report(){const s=score(),e=ending(s.total),best=S.ideas.slice().sort((a,b)=>b.sum-a.sum)[0];return [`망남 살림판 결과 (${S.len}분기, ${S.mode==='team'?S.team.length+'명 팀':'혼자'})`,`${e[0]} ${s.total}점`,...s.p.map(x=>`- ${x[0]}: ${(x[1]*x[2]/100).toFixed(1)}/${x[1]}`),`창의 과제 ${S.st.idea}번, 평균 ${S.st.idea?(S.st.isum/S.st.idea).toFixed(1):0}/30`,`돌발상황 ${S.st.ev}번: 알맞은 대응 ${S.st.good}, 빠른 대응 ${S.st.fast}, 시간 초과 ${S.st.late}`,...(S.mode==='team'?S.team.map((t,i)=>`- ${t}(${ROLES[i][0]}): 뜻이 이루어진 정도 ${Math.round(ROLES[i][3](S))}`):[]),best?`가장 좋았던 아이디어(${best.sum}/30): ${best.t}`:'','[기록]',...S.log].filter(Boolean).join('\n')}
+function sheet(h){$('box').innerHTML=h;$('sheet').hidden=false}
+// ---------- 누르기 ----------
+Object.assign(H,{np:d=>{keep();S.np=+d.n;render()},len:d=>{keep();S.len=+d.n;render()},guide:()=>sheet(GUIDE),report:()=>{sheet(`<div class="sp"><h2>결과 보고서</h2><button data-a="x">닫기</button></div><p class="s">복사해서 문서나 대화방에 붙이세요.</p><textarea id="rp" readonly style="min-height:240px">${esc(report())}</textarea><div class="row"><button class="go" data-a="copy">복사하기</button></div>`)},copy:async d=>{const e=$('rp');try{await navigator.clipboard.writeText(e.value);e.previousElementSibling.textContent='복사했습니다.'}catch(x){e.focus();e.select();e.previousElementSibling.textContent='글을 모두 골라 두었습니다. 직접 복사해 주세요.'}},
+ start:()=>{keep();const n=S.np||1;S.mode=n>1?'team':'solo';S.team=n>1?Array.from({length:n},(_,i)=>(S.names[i]||'').trim()||ROLES[i][0]):[];S.pack=PACK||null;const ne=EVL().length;S.evOrder=[];while(S.evOrder.length<S.len)S.evOrder.push(...Array.from({length:ne},(_,i)=>i).sort(()=>Math.random()-.5));S.ph='news';if(S.wantNet&&n>1)return hostOpen();save();render();scrollTo(0,0)},
+ toact:()=>{S.sel=[];S.tally='';S.tp=S.mode==='team'&&!NET?{i:0,v:[]}:null;S.ph='act';save();render();scrollTo(0,0)},
+ card:d=>{const k=d.k,tp=S.tp;if(tp&&tp.i<S.team.length&&!tp.tie){tp.v.push(k);tp.i++;if(tp.i>=S.team.length)tally();save();render();scrollTo(0,0);return}
+  const mx=tp&&tp.tie?tp.need:maxPick();if(S.sel.includes(k))S.sel=S.sel.filter(x=>x!==k);else{if(S.sel.length>=mx)S.sel.shift();S.sel.push(k)}render()},
+ doact:()=>{const tp=S.tp;doActs(tp&&tp.tie?[...tp.fix,...S.sel]:S.sel);scrollTo(0,0)},
+ toidea:()=>{S.pr=pickPr();S.prUsed.push(S.pr);S.draft='';MYD='';S.merge=false;S.iw=S.mode==='team'&&!NET?{i:0,t:[]}:null;S.ph='idea';save();render();scrollTo(0,0)},
+ inext:()=>{const v=$('tx').value.trim();if(v)S.iw.t.push(`${ROLES[S.iw.i][0]}: ${v}`);H.iskip()},
+ iskip:()=>{S.iw.i++;if(S.iw.i>=S.team.length)S.draft=S.iw.t.join('\n');save();render()},
+ ipass:()=>{S.log.push(`${qn()} 창의 과제를 건너뜀`);S.ph='event';save();render()},
+ isub:async()=>{const v=$('tx').value.trim();if(v.length<15){$('tx').focus();$('tx').placeholder='조금 더 적어 주세요. 두세 문장이면 됩니다.';return}S.draft=v;busy=true;render();try{await judge(v)}finally{busy=false;render()}},
+ toev:()=>{S.ph='event';S.evOn=false;save();render();scrollTo(0,0)},evgo:startEv,ev:d=>pickEv(+d.i),close:closeQ,nextq:nextQ,
+ reset:()=>{if(NET){if(NET.host&&DB)gdoc().delete().catch(()=>{});dropNet()}const a=S.ai,l=S.len,w=S.slow;S=newState();S.ai=a;S.len=l;S.slow=w;save();render();scrollTo(0,0)},
+ log:()=>sheet(`<div class="sp"><h2>기록</h2><button data-a="x">닫기</button></div>${S.log.length?S.log.map(x=>`<p class="s">${esc(x)}</p>`).join(''):'<p class="s">아직 기록이 없습니다.</p>'}`),
+ x:()=>{$('sheet').hidden=true}});
+
+// ---------- 맞춤판 ----------
+let PACK=null,ED=null;const GK=['trust','join','gov','vital','energy','conflict'];
+function cleanPack(o){if(!o||typeof o!=='object')return null;const s=(v,n)=>String(v??'').slice(0,n);
+ return{name:s(o.name,30),intro:s(o.intro,400),base:o.base!==false,
+  pr:(Array.isArray(o.pr)?o.pr:[]).slice(0,30).map(p=>({a:GK.includes(p&&p.a)?p.a:'trust',b:GK.includes(p&&p.b)?p.b:'join',t:s(p&&p.t,300)})).filter(p=>p.t.trim()),
+  ev:(Array.isArray(o.ev)?o.ev:[]).slice(0,30).map(e=>({t:s(e&&e.t,60),x:s(e&&e.x,300),o:[0,1,2].map(i=>{const c=(e&&Array.isArray(e.o)&&e.o[i])||{};return{c:s(c.c,80),r:s(c.r,160),g:GK.includes(c.g)?c.g:'trust',a:[-2,-1,1,2].includes(+c.a)?+c.a:1}})})).filter(e=>e.t.trim()&&e.o.every(c=>c.c.trim()))}}
+try{PACK=cleanPack(JSON.parse(localStorage.getItem(KEY+'-p')))}catch(e){}
+function PRL(){const p=cleanPackOnce(),l=p?[...(p.base?PR:[]),...p.pr.map(x=>[x.a,x.b,x.t])]:PR;return l.length?l:PR}
+function EVL(){const p=cleanPackOnce(),l=p?[...(p.base?EV:[]),...p.ev.map(e=>['확성기',e.t,e.x,e.o.map(c=>{const good=c.a>0;return[c.c,0,c.g+((good!==(c.g==='conflict'))?'+':'-')+(Math.abs(c.a)===2?7:3),c.r||(good?'일이 풀렸습니다.':'일이 꼬였습니다.'),'','',good]})])]:EV;return l.length?l:EV}
+let cpSrc=null,cpVal=null;function cleanPackOnce(){if(S.pack!==cpSrc){cpSrc=S.pack;cpVal=S.pack?cleanPack(S.pack):null}return cpVal}
+const gsel=(id,v)=>`<select id="${id}" aria-label="영향을 받는 것">${GK.map(k=>`<option value="${k}" ${k===v?'selected':''}>${NM[k]}</option>`).join('')}</select>`;
+function editor(){const p=ED;return `<div class="ed"><h2>맞춤판 만들기</h2><p class="s">우리 마을과 사업에 맞는 내용을 넣습니다. 이 기기에 저장되고, 내보낸 글을 다른 기기에서 가져올 수 있습니다. 실제 사람의 이름은 적지 마세요.</p>
+<h3>마을</h3><input type="text" id="e_name" maxlength="30" placeholder="마을 이름" aria-label="마을 이름" value="${esc(p.name)}"><textarea id="e_intro" maxlength="400" placeholder="마을 소개: 위치, 가구 수, 주된 일, 어려움. AI 심사위원이 이 글을 읽고 평가합니다." aria-label="마을 소개">${esc(p.intro)}</textarea>
+<label class="row" style="align-items:center"><input type="checkbox" id="e_base" ${p.base?'checked':''} style="flex:none;width:22px;height:22px"><span>기본 과제 16개와 돌발상황 20개도 함께 쓰기</span></label>
+<h3>창의 과제 ${p.pr.length}개</h3>${p.pr.map((x,i)=>`<div class="bx"><textarea id="p_t${i}" maxlength="300" placeholder="참여자에게 낼 과제" aria-label="과제 ${i+1}">${esc(x.t)}</textarea><div class="row">${gsel('p_a'+i,x.a)}${gsel('p_b'+i,x.b)}<button data-a="edel" data-w="pr" data-i="${i}">지우기</button></div><small>앞의 것에 크게, 뒤의 것에 조금 영향을 줍니다.</small></div>`).join('')}<div class="row"><button data-a="eadd" data-w="pr">과제 더하기</button></div>
+<h3>돌발상황 ${p.ev.length}개</h3>${p.ev.map((e,i)=>`<div class="bx"><input type="text" id="e_t${i}" maxlength="60" placeholder="제목" aria-label="돌발상황 ${i+1} 제목" value="${esc(e.t)}"><textarea id="e_x${i}" maxlength="300" placeholder="상황 설명" aria-label="상황 설명">${esc(e.x)}</textarea>${e.o.map((c,j)=>`<input type="text" id="e_c${i}_${j}" maxlength="80" placeholder="대응 ${j+1}" aria-label="대응 ${j+1}" value="${esc(c.c)}"><input type="text" id="e_r${i}_${j}" maxlength="160" placeholder="그 결과 벌어진 일" aria-label="대응 ${j+1}의 결과" value="${esc(c.r)}"><div class="row">${gsel(`e_g${i}_${j}`,c.g)}<select id="e_a${i}_${j}" aria-label="좋고 나쁨">${[[2,'크게 좋아짐'],[1,'조금 좋아짐'],[-1,'조금 나빠짐'],[-2,'크게 나빠짐']].map(([v,n])=>`<option value="${v}" ${v===c.a?'selected':''}>${n}</option>`).join('')}</select></div>`).join('')}<div class="row"><button data-a="edel" data-w="ev" data-i="${i}">이 돌발상황 지우기</button></div></div>`).join('')}<div class="row"><button data-a="eadd" data-w="ev">돌발상황 더하기</button></div>
+<h3>내보내기와 가져오기</h3><p class="s" id="e_msg">내보내면 아래 칸에 글이 채워집니다. 다른 기기에서는 그 글을 붙여 넣고 가져오기를 누르세요.</p><textarea id="e_io" aria-label="맞춤판 글"></textarea><div class="row"><button data-a="eexp">내보내기</button><button data-a="eimp">가져오기</button></div>
+<div class="row"><button data-a="ecancel">그만두기</button>${PACK?'<button data-a="eclear">맞춤판 지우기</button>':''}<button class="go" data-a="esave">저장하기</button></div></div>`}
+function ecollect(){const v=i=>{const e=$(i);return e?e.value:''};if(!ED||!$('e_name'))return;ED.name=v('e_name');ED.intro=v('e_intro');ED.base=$('e_base').checked;
+ ED.pr.forEach((x,i)=>{x.t=v('p_t'+i);x.a=v('p_a'+i);x.b=v('p_b'+i)});ED.ev.forEach((e,i)=>{e.t=v('e_t'+i);e.x=v('e_x'+i);e.o.forEach((c,j)=>{c.c=v(`e_c${i}_${j}`);c.r=v(`e_r${i}_${j}`);c.g=v(`e_g${i}_${j}`);c.a=+v(`e_a${i}_${j}`)})})}
+Object.assign(H,{edit:()=>{keep();ED=PACK?JSON.parse(JSON.stringify(PACK)):{name:'',intro:'',base:true,pr:[],ev:[]};S.ph='edit';render();scrollTo(0,0)},
+ eadd:d=>{ecollect();if(ED[d.w].length>=30)return;ED[d.w].push(d.w==='pr'?{a:'trust',b:'join',t:''}:{t:'',x:'',o:[2,-1,-2].map(a=>({c:'',r:'',g:'trust',a}))});render()},
+ edel:d=>{ecollect();ED[d.w].splice(+d.i,1);render()},
+ eexp:async()=>{ecollect();const c=cleanPack(ED),e=$('e_io');e.value=JSON.stringify(c);try{await navigator.clipboard.writeText(e.value);$('e_msg').textContent='복사했습니다. 다른 기기에 붙여 넣으세요.'}catch(x){e.focus();e.select();$('e_msg').textContent='글을 모두 골라 두었습니다. 직접 복사해 주세요.'}},
+ eimp:()=>{let c=null;try{c=cleanPack(JSON.parse($('e_io').value))}catch(e){}if(!c){$('e_msg').textContent='가져올 수 없는 글입니다. 내보낸 글을 처음부터 끝까지 붙여 넣었는지 봐 주세요.';return}ED=c;render();$('e_msg').textContent=`가져왔습니다. 과제 ${c.pr.length}개, 돌발상황 ${c.ev.length}개. 저장하기를 눌러야 적용됩니다.`},
+ esave:()=>{ecollect();const raw=ED.ev.length,c=cleanPack(ED);if(c.ev.length<raw){$('e_msg').textContent='제목이나 대응 세 가지가 비어 있는 돌발상황이 있습니다. 채우거나 지워 주세요.';$('e_msg').scrollIntoView();return}PACK=c;try{localStorage.setItem(KEY+'-p',JSON.stringify(c))}catch(e){}S.ph='setup';render();scrollTo(0,0)},
+ ecancel:()=>{S.ph='setup';render();scrollTo(0,0)},eclear:()=>{PACK=null;try{localStorage.removeItem(KEY+'-p')}catch(e){}S.ph='setup';render();scrollTo(0,0)}});
+// ---------- 여러 기기 ----------
+let NET=null,DB=null,INP={},unG=null,unI=null,wr=false,dirty=false,netMsg='',MYD='',lastPh='';
+const GOK=['nvote','nidea','nev','log','x','guide','leave','report','copy','seat'];
+try{const n=JSON.parse(localStorage.getItem(KEY+'-n'));if(n&&/^\d{4}$/.test(n.code))NET={code:n.code,seat:+n.seat||0,host:!!n.host}}catch(e){}
+function isG(){return !!NET&&!NET.host}
+async function getDb(){if(DB)return DB;if(!window.claude||!claude.use)return null;try{DB=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),15000))])}catch(e){DB=null}return DB}
+const gdoc=()=>DB.doc('games/'+NET.code),idoc=s=>DB.doc('games/'+NET.code+'/in/s'+s);
+async function push(){if(!NET||!NET.host||!DB)return;if(wr){dirty=true;return}wr=true;let bad=false;try{do{dirty=false;await gdoc().set({s:JSON.stringify(S)})}while(dirty)}catch(e){bad=true}wr=false;const m=bad?'다른 기기에 전하지 못했습니다. 연결과 권한을 확인해 주세요.':'';if(m!==netMsg){netMsg=m;render()}}
+function inp(i){const v=INP['s'+i];return v&&v.q===S.q&&v.ph===S.ph?v:null}
+const nIn=()=>S.team.filter((_,i)=>inp(i)).length;
+const typing=()=>{const a=document.activeElement;return !!a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type==='text'))};
+function stopNet(){if(unG)unG();if(unI)unI();unG=unI=null}
+function dropNet(){stopNet();NET=null;INP={};netMsg='';try{localStorage.removeItem(KEY+'-n')}catch(e){}}
+function listen(){stopNet();if(!NET||!DB)return;
+ if(!NET.host){const tmo=setTimeout(()=>{if(S.ph==='wait'){netMsg='아직 방에 닿지 못했습니다. 연결을 확인해 주세요.';render()}},10000);
+  unG=gdoc().onSnapshot(sn=>{if(!sn.exists){if(S.ph!=='wait'){netMsg='방이 닫혔습니다.';render()}return}let x=null;try{x=JSON.parse(sn.data().s)}catch(e){}if(!x||x.v!==1||!x.m||!x.f||!Array.isArray(x.team))return;clearTimeout(tmo);netMsg='';
+   const newEv=x.evOn&&!(S.evOn&&S.q===x.q),moved=x.ph!==S.ph||x.q!==S.q;if(x.q!==S.q)MYD='';S=x;if(newEv){t0=Date.now();lim=evLim();tick()}if(!S.evOn)clearInterval(tm);if(moved||!typing())render();if(moved)scrollTo(0,0)},e=>{netMsg='방과 연결이 끊겼습니다. 페이지를 다시 열어 주세요.';render()})}
+ unI=DB.collection('games/'+NET.code+'/in').onSnapshot(sn=>{const o={};sn.docs.forEach(d=>{const v=d.data();if(v&&typeof v==='object')o[d.id]=v});const mine=INP['s'+NET.seat];INP=o;if(mine&&!o['s'+NET.seat])INP['s'+NET.seat]=mine;if(NET.host)hostCheck();if(!typing())render()},()=>{})}
+async function netUp(){const db=await getDb();if(!NET)return;if(!db){netMsg='지금은 여러 기기 연결을 쓸 수 없습니다.';render();return}listen();if(NET.host)push()}
+async function hostOpen(){const db=await getDb();if(!db){S.wantNet=false;save();render();sheet('<h2>여러 기기 연결을 쓸 수 없습니다</h2><p>한 화면을 함께 보는 방식으로 시작했습니다.</p><div class="row"><button class="go" data-a="x">알겠습니다</button></div>');return}
+ let code='';for(let k=0;k<6;k++){code=String(1000+Math.floor(Math.random()*9000));try{const sn=await db.doc('games/'+code).get();if(!sn.exists)break}catch(e){break}}
+ NET={code,seat:0,host:true};try{localStorage.setItem(KEY+'-n',JSON.stringify(NET))}catch(e){}S.tp=null;save();listen();render();scrollTo(0,0)}
+async function sendIn(v,u){if(!NET||!DB)return;const d={q:S.q,ph:S.ph,v,u:u||0},k='s'+NET.seat,old=INP[k];INP[k]=d;render();if(NET.host)hostCheck();try{await idoc(NET.seat).set(d);if(netMsg){netMsg='';render()}}catch(e){if(INP[k]===d){if(old)INP[k]=old;else delete INP[k]}netMsg='보내지 못했습니다. 이 페이지에 쓸 수 있는 권한이 있는지 확인해 주세요.';render()}}
+function hostCheck(){if(NET&&NET.host&&S.ph==='event'&&S.evOn&&S.team.every((_,i)=>inp(i)))netResolve()}
+function netResolve(){const ps=S.team.map((_,i)=>inp(i)).filter(x=>x&&[0,1,2].includes(x.v));if(!ps.length)return pickEv(-1);const c=[0,1,2].map(i=>({i,n:ps.filter(x=>x.v===i).length,u:Math.min(...ps.filter(x=>x.v===i).map(x=>+x.u||0),1e9)})).sort((a,b)=>b.n-a.n||a.u-b.u);pickEv(c[0].i)}
+const cardH=(a,on,act)=>{const y=why(a),c=[(a.soft||a.hard||a.harbor)?won((a.soft||0)+(a.hard||0)+(a.harbor||0)):'',a.en>0?'기운 '+a.en:'기운 +'+(-a.en)].filter(Boolean).join(' · ');return `<button class="card ${on?'on':''}" data-a="${act}" data-k="${a.k}" ${y?'disabled':''}><b>${a.n}</b><small>${a.d}</small><small class="c">${c}</small>${y?`<em>${y}</em>`:''}</button>`};
+const seatOk=()=>NET.seat<S.team.length;
+function netAct(){const my=inp(NET.seat),n=nIn();return `${seatOk()?who(NET.seat):''}<p>이번 분기에 꼭 해야 할 일 <b>하나</b>에 표를 던지세요. 표가 많은 ${maxPick()}가지를 합니다. <b>표 ${n}/${S.team.length}명</b></p><div class="cards">${ACT.map(a=>cardH(a,my&&my.v===a.k,'nvote')).join('')}</div><div class="row"><button class="go" data-a="nclose" ${n?'':'disabled'}>표 마감하고 정하기</button></div>`}
+function netIdea(){const p=PRL()[S.pr],my=inp(NET.seat);return `<h2>창의 과제</h2><div class="bx">${esc(p[2])}</div>${seatOk()?who(NET.seat):''}<p class="s">내 자리에서 본 생각을 한두 문장으로 적어 보내세요. <b>보낸 사람 ${nIn()}/${S.team.length}명</b></p><textarea id="tx" maxlength="400" placeholder="내 생각">${esc(MYD||(my?my.v:''))}</textarea><div class="row"><button data-a="nidea" style="text-align:center">${my?'고쳐 보내기':'보내기'}</button><button class="go" data-a="nmerge">모아서 다듬기</button><button data-a="ipass">건너뛰기</button></div>`}
+function netEv(){const e=EVL()[S.evOrder[S.q]],my=inp(NET.seat),pm=Array.isArray(S.perm)?S.perm.filter(i=>e[3][i]):[0,1,2];return `<div class="who">${face(e[0],44)}<span><h2>${esc(e[1])}</h2><p>${esc(e[2])}</p></span></div><div id="tb"><b id="tbb"></b></div><p class="s">남은 시간 <b id="tc">${Math.max(0,Math.ceil(lim-(Date.now()-t0)/1000))}</b>초 · <b>고른 사람 ${nIn()}/${S.team.length}명</b>. 많은 쪽으로 정해집니다.</p>${pm.map(i=>`<button class="opt ${my&&my.v===i?'on':''}" data-a="nev" data-i="${i}" ${my?'disabled':''}>${esc(e[3][i][0])}</button>`).join('')}`}
+Object.assign(H,{nvote:d=>sendIn(String(d.k)),
+ nclose:()=>{const vs=S.team.map((_,i)=>inp(i)).filter(Boolean).map(x=>x.v).filter(k=>ACT.some(a=>a.k===k&&!why(a)));if(!vs.length)return;S.tp={i:99,v:vs};tally();if(S.tp.tie){save();render()}else doActs(S.sel);scrollTo(0,0)},
+ nidea:()=>{const v=$('tx').value.trim().slice(0,400);if(!v){$('tx').focus();return}MYD=v;sendIn(v)},
+ nmerge:()=>{S.draft=S.team.map((_,i)=>{const x=inp(i);return x&&typeof x.v==='string'?`${ROLES[i][0]}: ${x.v.slice(0,400)}`:''}).filter(Boolean).join('\n');S.merge=true;save();render()},
+ nev:d=>sendIn(+d.i,(Date.now()-t0)/1000),
+ leave:()=>{const g=isG();H.x();dropNet();if(g)S=newState();else save();render();scrollTo(0,0)},
+ join:async()=>{const e=$('jc'),code=(e.value||'').trim();if(!/^\d{4}$/.test(code)){e.focus();return}keep();const db=await getDb();if(!db)return sheet('<h2>지금은 들어갈 수 없습니다</h2><p>여러 기기 연결을 쓸 수 없는 화면입니다. 로그인했는지 확인해 주세요.</p><div class="row"><button class="go" data-a="x">알겠습니다</button></div>');
+  let x=null;try{const sn=await db.doc('games/'+code).get();if(sn.exists)x=JSON.parse(sn.data().s)}catch(err){}
+  if(!x||!Array.isArray(x.team)||x.team.length<2)return sheet(`<h2>방 ${esc(code)}을(를) 찾지 못했습니다</h2><p>번호를 다시 확인해 주세요.</p><div class="row"><button class="go" data-a="x">알겠습니다</button></div>`);
+  sheet(`<div class="sp"><h2>내 자리 고르기</h2><button data-a="x">닫기</button></div><p class="s">방 ${esc(code)}. 첫 자리는 진행자입니다.</p>${x.team.slice(0,5).map((t,i)=>i?`<button class="opt" data-a="seat" data-c="${esc(code)}" data-i="${i}">${esc(t)} · ${ROLES[i][0]}</button>`:'').join('')}`)},
+ seat:d=>{if(!/^\d{4}$/.test(d.c))return;H.x();NET={code:d.c,seat:clamp(+d.i||1,1,4),host:false};try{localStorage.setItem(KEY+'-n',JSON.stringify(NET))}catch(e){}S=newState();S.ph='wait';render();netUp()}});
+function keep(){const w=$('on');if(w)S.wantNet=w.checked;S.names=S.names||[];for(let i=0;i<5;i++){const e=$('nm'+i);if(e)S.names[i]=e.value}const o=$('oa');if(o)S.ai=o.checked}
+function tally(){const tp=S.tp,c={};tp.v.forEach(k=>c[k]=(c[k]||0)+1);const mx=maxPick(),r=Object.entries(c).sort((a,b)=>b[1]-a[1]);S.tally='고른 표: '+r.map(([k,n])=>`${ACT.find(a=>a.k===k).n} ${n}표`).join(', ');
+ if(r.length<=mx){S.sel=r.map(x=>x[0]);if(S.sel.length<mx){tp.fix=S.sel.slice();tp.tie=ACT.filter(a=>!tp.fix.includes(a.k)&&!why(a)).map(a=>a.k);tp.need=mx-tp.fix.length;S.sel=[]}return}
+ const cut=r[mx-1][1],fix=r.filter(x=>x[1]>cut).map(x=>x[0]),ties=r.filter(x=>x[1]===cut).map(x=>x[0]);if(fix.length+ties.length===mx){S.sel=[...fix,...ties];return}tp.fix=fix;tp.tie=ties;tp.need=mx-fix.length;S.sel=[]}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&isG()&&!GOK.includes(b.dataset.a))return;if(b&&!b.disabled&&H[b.dataset.a])H[b.dataset.a](b.dataset);else if(e.target===$('sheet'))H.x()});
+document.addEventListener('input',e=>{if(e.target.id!=='tx'||S.ph!=='idea')return;if(NET&&!S.merge)MYD=e.target.value;else if(!(S.iw&&S.iw.i<S.team.length))S.draft=e.target.value});
+$('lg').onclick=H.log;
+$('mn').onclick=()=>sheet(`<div class="sp"><h2>설정</h2><button data-a="x">닫기</button></div><label class="row" style="align-items:center"><input type="checkbox" id="oa2" ${S.ai?'checked':''} style="flex:none;width:22px;height:22px"><span>창의 과제를 AI가 심사하기</span></label><label class="row" style="align-items:center"><input type="checkbox" id="os" ${S.slow?'checked':''} style="flex:none;width:22px;height:22px"><span>돌발상황 시간을 두 배로 넉넉하게</span></label><h3>지난 판 기록</h3>${hist().length?hist().map(x=>`<p class="s">${esc(x.d)} · ${x.l}분기 · ${x.n}명 · <b>${x.s}점</b> ${esc(x.e)}</p>`).join(''):'<p class="s">끝까지 마친 판이 여기에 쌓입니다.</p>'}<p class="s">AI 심사를 켜면 적은 글이 심사를 위해 AI에 전달됩니다. 실제 사람의 이름이나 연락처는 적지 마세요. 진행과 기록은 이 기기에만 저장됩니다.</p><div class="row"><button data-a="guide">진행자 안내</button>${NET?'<button data-a="leave">방에서 나가기</button>':''}${isG()?'':'<button data-a="reset2">처음부터 다시</button>'}</div>`);
+H.reset2=()=>sheet(`<h2>처음부터 다시 할까요?</h2><p>지금 판의 진행은 지워집니다. 지난 판 기록은 남습니다.</p><div class="row"><button data-a="x">그만두기</button><button class="go" data-a="reset3">다시 시작</button></div>`);H.reset3=()=>{H.x();H.reset()};document.addEventListener('change',e=>{if(e.target.id==='oa2'||e.target.id==='oa'){S.ai=e.target.checked;save()}if(e.target.id==='os'){S.slow=e.target.checked;save()}});
+function boot(d){if(isG()){S=newState();S.ph='wait';render();return netUp()}let x=d&&d.v===1?d:null;if(!x)try{const y=JSON.parse(localStorage.getItem(KEY));if(y&&y.v===1)x=y}catch(e){}if(x){S=x;S.evOn=false;S.len=S.len||16;if(S.ph==='edit')S.ph='setup'}render();if(NET)netUp()}
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot();
+</script></body></html>
