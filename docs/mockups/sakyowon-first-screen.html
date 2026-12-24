@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사교원 첫 화면 시안</title>
+<meta name="claude:search" content="사회혁신교육원(사교원) 통합사이트 첫 화면을 다시 짠 시안입니다. 화면 가득한 바다 사진 위에 큰 명조 제목이 놓이고, 짙은 녹색 바탕의 큰 숫자 장면, 사진이 크게 놓인 하는 일 네 가지, 손님별 길과 전화가 이어집니다. 첫 문장 두 가지를 눌러 바꿔 볼 수 있고, 맨 아래에서 지금 화면과 견줄 수 있습니다. 랜딩 페이지 목업, 홈페이지 리디자인 시안.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+/* 짜임: 한 화면에 한 메시지. 사진 장면(어두움)과 종이 장면(밝음)을 번갈아 놓고,
+   큰 명조 제목과 큰 숫자가 강약을 만든다. 강조색은 노랑 하나. 상자는 쓰지 않는다. */
+:root{
+  color-scheme: light;
+  --deep:   #0f2a23;   /* 짙은 녹: 어두운 장면 바탕 */
+  --green:  #2c5842;   /* 사교원 녹 */
+  --paper:  #f5f1e6;   /* 종이 바탕 */
+  --ink:    #17221c;   /* 본문 글씨 */
+  --muted:  #4d5f54;   /* 보조 글씨 (종이 위 6.3:1) */
+  --sun:    #f6b52e;   /* 강조 하나 */
+  --line:   rgba(23,34,28,.16);
+  --line-d: rgba(245,241,230,.22);
+  --display: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  --body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --gutter: clamp(20px, 5vw, 72px);
+  --tap: 44px;
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--body);
+  font-size:18px; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+h1,h2,h3,p{ margin:0; }
+h1,h2,h3{ font-family:var(--display); text-wrap:balance; }
+:focus-visible{ outline:3px solid var(--sun); outline-offset:3px; }
+.skip{ position:absolute; left:-9999px; }
+.skip:focus{ left:16px; top:16px; z-index:50; background:var(--sun); color:var(--ink); padding:10px 16px; }
+.eyebrow{ font-size:16px; font-weight:600; letter-spacing:.08em; }
+
+/* 머리띠 */
+.top{ position:absolute; inset:0 0 auto 0; z-index:5; display:flex; align-items:center; gap:24px;
+  padding:20px var(--gutter); color:var(--paper); }
+.brand{ font-family:var(--display); font-weight:900; font-size:24px; text-decoration:none; line-height:1.2; }
+.brand small{ display:block; font-family:var(--body); font-weight:500; font-size:14px; opacity:.85; }
+.top nav{ margin-left:auto; display:flex; align-items:center; gap:4px; flex-wrap:nowrap; white-space:nowrap; }
+.top nav a{ min-height:var(--tap); display:inline-flex; align-items:center; padding:0 14px;
+  font-size:16px; text-decoration:none; border-radius:999px; }
+.top nav a:hover{ background:rgba(245,241,230,.14); }
+.top nav a.join{ border:1.5px solid var(--paper); margin-left:6px; }
+@media (max-width:720px){ .top nav a.hide-s{ display:none; } .top{ gap:12px; } .brand small{ display:none; }
+  .hero::after{ background:linear-gradient(180deg, rgba(15,42,35,.6) 0%, rgba(15,42,35,.15) 22%, rgba(15,42,35,.72) 46%, rgba(15,42,35,.96) 100%); }
+  .hero-in{ padding-bottom:92px; } }
+
+/* 장면 1: 첫 화면 */
+.hero{ position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:flex-end;
+  color:var(--paper); background:var(--deep); overflow:hidden; }
+.hero > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 50%;
+  animation:drift 26s ease-out both; }
+.hero::after{ content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(15,42,35,.55) 0%, rgba(15,42,35,.05) 26%, rgba(15,42,35,.5) 52%, rgba(15,42,35,.94) 100%); }
+.hero-in{ position:relative; z-index:2; width:100%; padding:0 var(--gutter) clamp(40px, 8vh, 88px); }
+.hero .eyebrow{ color:var(--sun); }
+.hero h1{ font-weight:900; font-size:clamp(2.35rem, 7vw, 6rem); line-height:1.16; letter-spacing:-.02em;
+  margin:14px 0 22px; max-width:14em; }
+.hero h1 span{ display:block; animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero h1 span + span{ animation-delay:.14s; }
+.lede{ font-size:clamp(1.125rem, 1.7vw, 1.4rem); max-width:34em; line-height:1.65; }
+.acts{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:30px; }
+.btn{ min-height:56px; display:inline-flex; align-items:center; gap:10px; padding:0 28px; border-radius:999px;
+  background:var(--sun); color:var(--ink); font-weight:700; font-size:18px; text-decoration:none; }
+.btn:hover{ filter:brightness(1.06); }
+.tel{ min-height:var(--tap); display:inline-flex; align-items:center; gap:10px; font-size:18px; text-decoration:none; }
+.tel b{ font-size:22px; font-variant-numeric:tabular-nums; border-bottom:2px solid var(--sun); }
+.cap{ position:absolute; z-index:2; right:var(--gutter); bottom:18px; font-size:14px; opacity:.8; }
+@media (max-width:720px){ .cap{ display:none; } }
+@keyframes rise{ from{ transform:translateY(26px); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes drift{ from{ transform:scale(1.09); } to{ transform:scale(1); } }
+
+/* 장면 2: 숫자 */
+.nums{ background:var(--deep); color:var(--paper); padding:clamp(72px, 12vh, 140px) var(--gutter); }
+.nums .eyebrow{ color:var(--sun); }
+.nums h2{ font-weight:600; font-size:clamp(1.75rem, 3.4vw, 2.75rem); line-height:1.35; margin:10px 0 clamp(28px,5vh,56px); max-width:20em; }
+.num{ display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); align-items:end; gap:8px 40px;
+  padding:clamp(18px,3vh,34px) 0; border-top:1px solid var(--line-d); }
+.num:last-child{ border-bottom:1px solid var(--line-d); }
+.fig{ font-family:var(--display); font-weight:900; line-height:.95; letter-spacing:-.04em;
+  font-size:clamp(4.5rem, 15vw, 13rem); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.fig small{ font-size:.3em; letter-spacing:0; margin-left:.18em; font-weight:600; }
+.num p{ font-size:clamp(1.05rem,1.5vw,1.3rem); padding-bottom:.8em; max-width:24em; }
+.num p strong{ display:block; color:var(--sun); font-size:16px; font-weight:600; letter-spacing:.06em; margin-bottom:6px; }
+.hold{ display:inline-block; margin-top:10px; padding:4px 12px; border:1px dashed var(--sun); border-radius:6px; font-size:14px; color:var(--sun); }
+@media (max-width:720px){ .num{ grid-template-columns:1fr; } .num p{ padding-bottom:0; } }
+
+/* 장면 3: 하는 일 */
+.work{ padding:clamp(72px, 12vh, 140px) var(--gutter) clamp(40px,8vh,90px); }
+.work > .eyebrow{ color:var(--green); }
+.work > h2{ font-weight:900; font-size:clamp(2.25rem, 5.4vw, 4.5rem); line-height:1.2; letter-spacing:-.02em; margin:8px 0 clamp(36px,7vh,80px); }
+.job{ display:grid; grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr); gap:clamp(20px,4vw,64px); align-items:center;
+  margin-bottom:clamp(48px, 10vh, 120px); }
+.job:nth-of-type(even){ grid-template-columns:minmax(0, 1fr) minmax(0, 1.45fr); }
+.job:nth-of-type(even) .pic{ order:2; }
+.pic{ aspect-ratio:16/10; overflow:hidden; background:var(--deep); position:relative; }
+.pic img{ width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.job:hover .pic img{ transform:scale(1.04); }
+.pic.none{ display:flex; align-items:flex-end; justify-content:space-between; padding:clamp(16px,3vw,36px); color:var(--paper);
+  background:linear-gradient(135deg, #1f3a6e, #0f2a23); }
+.pic.none b{ font-family:var(--display); font-weight:900; font-size:clamp(3rem,9vw,8rem); line-height:1; letter-spacing:-.04em; }
+.pic.none span{ font-size:14px; border:1px dashed var(--paper); border-radius:6px; padding:4px 12px; }
+.who{ display:inline-flex; align-items:center; gap:10px; font-size:16px; font-weight:700; color:var(--muted); }
+.who i{ width:12px; height:12px; border-radius:50%; background:var(--c); }
+.job h3{ font-weight:600; font-size:clamp(1.6rem, 2.9vw, 2.6rem); line-height:1.35; margin:10px 0 14px; }
+.job p{ color:var(--muted); max-width:26em; }
+.more{ min-height:var(--tap); display:inline-flex; align-items:center; gap:8px; margin-top:14px; font-weight:700;
+  text-decoration:none; border-bottom:2px solid var(--sun); }
+.more:hover{ gap:14px; }
+@media (max-width:720px){ .job, .job:nth-of-type(even){ grid-template-columns:1fr; } .job:nth-of-type(even) .pic{ order:0; } }
+
+/* 장면 4: 손님별 길 + 전화 */
+.paths{ position:relative; color:var(--paper); background:var(--deep); padding:clamp(72px, 12vh, 140px) var(--gutter); overflow:hidden; }
+.paths > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.34; }
+.paths-in{ position:relative; }
+.paths .eyebrow{ color:var(--sun); }
+.paths h2{ font-weight:900; font-size:clamp(2.25rem, 5.4vw, 4.5rem); line-height:1.2; letter-spacing:-.02em; margin:8px 0 clamp(24px,5vh,48px); }
+.paths ul{ list-style:none; margin:0; padding:0; }
+.paths li a{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items:baseline; gap:6px 32px;
+  padding:clamp(18px,3vh,30px) 0; border-top:1px solid var(--line-d); text-decoration:none; }
+.paths li:last-child a{ border-bottom:1px solid var(--line-d); }
+.paths li b{ font-family:var(--display); font-weight:600; font-size:clamp(1.5rem, 3vw, 2.5rem); line-height:1.3; }
+.paths li span{ font-size:clamp(1.05rem,1.5vw,1.25rem); }
+.paths li em{ font-style:normal; font-size:1.5rem; color:var(--sun); transition:transform .3s; }
+.paths li a:hover em{ transform:translateX(10px); }
+.paths li a:hover b{ color:var(--sun); }
+@media (max-width:720px){ .paths li a{ grid-template-columns:1fr auto; } .paths li span{ grid-column:1; } .paths li em{ grid-row:1; grid-column:2; } }
+.call{ margin-top:clamp(40px,8vh,90px); display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:20px 40px; }
+.call p{ font-size:clamp(1.05rem,1.5vw,1.25rem); max-width:22em; }
+.call a{ font-family:var(--display); font-weight:900; font-size:clamp(2.4rem, 8vw, 6.5rem); line-height:1; letter-spacing:-.03em;
+  text-decoration:none; color:var(--sun); font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+/* 바닥글 */
+footer{ background:var(--deep); color:var(--paper); border-top:1px solid var(--line-d); padding:32px var(--gutter) 40px; font-size:16px; line-height:1.9; }
+footer b{ font-family:var(--display); font-size:20px; }
+footer p{ opacity:.86; }
+
+/* 장면 점 */
+.dots{ position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:20; display:flex; flex-direction:column; gap:4px; }
+.dots a{ width:28px; height:28px; display:grid; place-items:center; }
+.dots a::before{ content:""; width:8px; height:8px; border-radius:50%; background:#9aa59c; box-shadow:0 0 0 2px rgba(15,42,35,.35); transition:all .3s; }
+.dots a.on::before{ background:var(--sun); width:12px; height:12px; }
+@media (max-width:900px){ .dots{ display:none; } }
+
+/* 검토용: 사이트에는 들어가지 않는 부분 */
+.review{ position:fixed; left:16px; bottom:16px; z-index:30; display:flex; align-items:center; gap:6px; padding:6px 8px 6px 14px;
+  background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:999px; font-size:14px; box-shadow:0 6px 24px rgba(0,0,0,.25); }
+.review button{ min-height:36px; min-width:44px; padding:0 14px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink);
+  font:inherit; font-weight:700; cursor:pointer; }
+.review button[aria-pressed="true"]{ background:var(--ink); color:#fff; border-color:var(--ink); }
+.compare{ background:#fff; color:var(--ink); padding:56px var(--gutter) 110px; border-top:6px dashed var(--sun); }
+.compare h2{ font-family:var(--body); font-size:24px; font-weight:800; margin-bottom:6px; }
+.compare > p{ color:var(--muted); max-width:44em; margin-bottom:24px; }
+.compare figure{ margin:0 0 28px; max-width:980px; }
+.compare figure img{ border:1px solid var(--line); width:100%; }
+.compare figcaption{ font-size:16px; color:var(--muted); margin-top:8px; }
+.compare table{ border-collapse:collapse; width:100%; max-width:980px; font-size:16px; }
+.compare th, .compare td{ text-align:left; vertical-align:top; padding:10px 14px 10px 0; border-top:1px solid var(--line); }
+.compare th{ white-space:nowrap; }
+.tablewrap{ overflow-x:auto; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .hero > img, .hero h1 span{ animation:none; }
+  .pic img, .paths li em, .more{ transition:none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">본문으로</a>
+
+<nav class="dots" aria-label="장면">
+  <a href="#hero" title="첫 화면" class="on"><span class="skip">첫 화면</span></a>
+  <a href="#path" title="걸어온 길"><span class="skip">걸어온 길</span></a>
+  <a href="#work" title="하는 일"><span class="skip">하는 일</span></a>
+  <a href="#ask" title="문의"><span class="skip">문의</span></a>
+</nav>
+
+<header class="top">
+  <a class="brand" href="#hero">사교원<small>사회혁신교육원 사회적협동조합</small></a>
+  <nav aria-label="주 메뉴">
+    <a class="hide-s" href="#work">하는 일</a>
+    <a class="hide-s" href="#path">걸어온 길</a>
+    <a class="hide-s" href="#ask">문의</a>
+    <a href="#hero">로그인</a>
+    <a class="join" href="#hero">회원가입</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="hero" data-scene>
+  <img src="hero.jpg" alt="완도 바다와 항구를 내려다본 사진">
+  <div class="hero-in">
+    <p class="eyebrow">2017년부터, 지역에서</p>
+    <h1 id="headline"><span>지역의 일을</span><span>지역 사람들과 함께 풉니다</span></h1>
+    <p class="lede">연구와 교육, 사업으로 지역의 사람과 조직과 자원을 잇습니다. 마을과 협동조합, 의원실, 활동가가 사교원과 함께 일합니다.</p>
+    <div class="acts">
+      <a class="btn" href="#work">하는 일 보기 <span aria-hidden="true">↓</span></a>
+      <a class="tel" href="tel:070-4196-4677">문의 전화 <b>070-4196-4677</b></a>
+    </div>
+  </div>
+  <p class="cap">완도 바다와 항구</p>
+</section>
+
+<section class="nums" id="path" data-scene>
+  <p class="eyebrow">걸어온 길</p>
+  <h2>말보다 먼저, 해 온 일을 보여 드립니다.</h2>
+  <div class="num">
+    <div class="fig" data-count="2017">2017<small>년</small></div>
+    <p><strong>시작</strong>지역의 사회적경제 활동가와 교육자들이 뜻을 모아 협동조합을 만들었습니다.</p>
+  </div>
+  <div class="num">
+    <div class="fig" data-count="92.1" data-fixed="1">92.1<small>억 원</small></div>
+    <p><strong>현장</strong>2023년 7월부터 완도 망남생활권 어촌신활력증진사업의 앵커조직을 맡아, 마을과 함께 사업을 운영합니다.</p>
+  </div>
+  <div class="num">
+    <div class="fig" data-count="26">26<small>건</small></div>
+    <p><strong>연구</strong>지역 정책과 사회적경제에 관한 연구용역을 수행했습니다.<br><span class="hold">확인 대기: 화면마다 26건·31건으로 다릅니다</span></p>
+  </div>
+</section>
+
+<section class="work" id="work" data-scene>
+  <p class="eyebrow">하는 일</p>
+  <h2>네 가지 일로 지역을 돕습니다</h2>
+
+  <article class="job">
+    <div class="pic"><img src="c_hat.jpg" alt="태양광 패널을 올린 건물 지붕을 위에서 본 사진" loading="lazy"></div>
+    <div>
+      <span class="who" style="--c:#f6b52e"><i></i>햇소자</span>
+      <h3>햇빛소득마을 조합을 세우고 꾸려 갑니다</h3>
+      <p>협동조합과 연합회가 설립부터 건설, 운영, 세금 신고까지 걸음마다 챙깁니다.</p>
+      <a class="more" href="#work">햇소자 소개 <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="pic none"><b>의정</b><span>사진 자리: 의원실 현장 사진 필요</span></div>
+    <div>
+      <span class="who" style="--c:#1f3a6e"><i></i>의정지원시스템</span>
+      <h3>지방의회 의정 활동을 AI가 돕습니다</h3>
+      <p>공약, 조례, 문서 작성, 브리핑, 행정사무감사 자료까지 의원실의 하루 업무를 돕습니다.</p>
+      <a class="more" href="#work">의정지원 소개 <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="pic"><img src="c_team.jpg" alt="책상 위에 종이와 붙임쪽지를 펼쳐 놓고 함께 적는 손 사진" loading="lazy"></div>
+    <div>
+      <span class="who" style="--c:#6b3fa0"><i></i>사회혁신 AX컨설팅</span>
+      <h3>조직이 일하는 방식을 바꿉니다</h3>
+      <p>팀러닝과 도메인 AI로, 조합과 기관이 제 일에 AI를 쓰도록 함께 설계합니다.</p>
+      <a class="more" href="#ask">의뢰와 견적 <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="pic"><img src="c_aca.jpg" alt="강의실에서 화면을 보며 수업을 듣는 뒷모습 사진" loading="lazy"></div>
+    <div>
+      <span class="who" style="--c:#2c8a57"><i></i>연대지능활동가 아카데미</span>
+      <h3>내 일을 AI와 함께 해 보며 배웁니다</h3>
+      <p>혼자 익히고, 팀러닝으로 함께 풉니다. 지역 활동가를 위한 과정입니다.</p>
+      <a class="more" href="#work">아카데미 소개 <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+</section>
+
+<section class="paths" id="ask" data-scene>
+  <img src="cta.jpg" alt="" loading="lazy">
+  <div class="paths-in">
+    <p class="eyebrow">어떤 일로 오셨나요</p>
+    <h2>오신 까닭에 맞는 길로 안내합니다</h2>
+    <ul>
+      <li><a href="#ask"><b>지자체·재단</b><span>연구용역과 컨설팅을 의뢰합니다</span><em aria-hidden="true">→</em></a></li>
+      <li><a href="#ask"><b>마을·협동조합</b><span>햇빛소득마을과 조합 설립을 상담합니다</span><em aria-hidden="true">→</em></a></li>
+      <li><a href="#ask"><b>의원실</b><span>의정지원시스템을 살펴봅니다</span><em aria-hidden="true">→</em></a></li>
+      <li><a href="#ask"><b>활동가</b><span>아카데미 과정을 알아봅니다</span><em aria-hidden="true">→</em></a></li>
+    </ul>
+    <div class="call">
+      <p>전화가 가장 빠릅니다. 평일에 받습니다.</p>
+      <a href="tel:070-4196-4677">070-4196-4677</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>사회혁신교육원사회적협동조합</b>
+  <p>이사장 김일영 · 대표 전화 070-4196-4677 · 이메일 sakyowon@sakyowon.co.kr<br>
+  본사 대전광역시 서구 관저중로80번길 8, 3층 · 사업자등록번호 397-82-00424</p>
+</footer>
+
+<!-- 여기부터는 검토용입니다. 사이트에는 들어가지 않습니다. -->
+<div class="review" role="group" aria-label="첫 문장 고르기">
+  <span>시안 · 첫 문장</span>
+  <button type="button" id="copy-a" aria-pressed="true">가</button>
+  <button type="button" id="copy-b" aria-pressed="false">나</button>
+</div>
+
+<section class="compare" aria-labelledby="cmp">
+  <h2 id="cmp">검토용: 지금 화면과 견주기</h2>
+  <p>이 아래는 사이트에 들어가지 않습니다. 왼쪽 아래 단추로 첫 문장 두 가지를 바꿔 볼 수 있습니다.</p>
+  <figure>
+    <img src="now.jpg" alt="지금 사교원 통합사이트 첫 화면을 1280×900 크기로 찍은 사진" loading="lazy">
+    <figcaption>지금 첫 화면 (2026-12-24, 1280×900)</figcaption>
+  </figure>
+  <div class="tablewrap">
+  <table>
+    <tr><th></th><th>지금</th><th>시안</th></tr>
+    <tr><th>첫 화면</th><td>사진이 화면의 절반, 아래에 바로 카드</td><td>사진이 화면 전체</td></tr>
+    <tr><th>첫 문장</th><td>사이트 이름 (40px)</td><td>하는 일 한 줄 (PC 최대 96px, 휴대폰 38px쯤)</td></tr>
+    <tr><th>본문 글씨</th><td>15px</td><td>18px</td></tr>
+    <tr><th>색</th><td>바탕 5가지, 서비스 색 4가지, 노랑</td><td>짙은 녹·종이 두 바탕, 강조는 노랑 하나</td></tr>
+    <tr><th>틀</th><td>흰 둥근 카드 반복</td><td>상자 없이 사진과 가는 줄</td></tr>
+    <tr><th>요금표·등급표</th><td>첫 쪽 셋째 화면</td><td>첫 쪽에서 빼고 가입 쪽으로</td></tr>
+    <tr><th>로그인·가입</th><td>첫 화면 가운데 큰 단추</td><td>머리띠 오른쪽</td></tr>
+  </table>
+  </div>
+</section>
+
+<script>
+// 첫 문장 두 가지
+var COPY = {
+  a: ['지역의 일을', '지역 사람들과 함께 풉니다'],
+  b: ['마을이 스스로 일하도록', '곁에서 돕습니다']
+};
+function setCopy(k){
+  var h = document.getElementById('headline');
+  h.innerHTML = '';
+  COPY[k].forEach(function(t){ var s = document.createElement('span'); s.textContent = t; h.appendChild(s); });
+  document.getElementById('copy-a').setAttribute('aria-pressed', k === 'a');
+  document.getElementById('copy-b').setAttribute('aria-pressed', k === 'b');
+}
+document.getElementById('copy-a').addEventListener('click', function(){ setCopy('a'); });
+document.getElementById('copy-b').addEventListener('click', function(){ setCopy('b'); });
+
+var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 숫자: 화면에 들어올 때 한 번 올라간다. 쉬는 상태는 늘 마지막 값이다.
+if (!calm && 'IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, node = el.firstChild, end = parseFloat(el.dataset.count), fixed = el.dataset.fixed ? 1 : 0;
+      var from = end > 1000 ? end - 40 : 0, t0 = performance.now(), dur = 1300;
+      (function tick(t){
+        var p = Math.min(1, (t - t0) / dur), v = from + (end - from) * (1 - Math.pow(1 - p, 3));
+        node.nodeValue = v.toFixed(fixed);
+        if (p < 1) requestAnimationFrame(tick); else node.nodeValue = end.toFixed(fixed);
+      })(t0);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('[data-count]').forEach(function(el){ io.observe(el); });
+}
+
+// 장면 점
+if ('IntersectionObserver' in window) {
+  var dots = document.querySelectorAll('.dots a');
+  var so = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      dots.forEach(function(d){ d.classList.toggle('on', d.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  document.querySelectorAll('[data-scene]').forEach(function(s){ so.observe(s); });
+}
+</script>
+</body>
+</html>
